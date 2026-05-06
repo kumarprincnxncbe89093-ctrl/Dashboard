@@ -1,0 +1,3285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Indian Union Budget Analysis Project Report</title>
+    <style>
+        :root {
+            --bg: #f6ecdf;
+            --panel: #fffaf4;
+            --ink: #17324d;
+            --muted: #5e6875;
+            --line: #e7d8c6;
+            --brand: #c77830;
+            --teal: #2a6f6a;
+            --gold: #d9a441;
+            --shadow: 0 20px 48px rgba(29, 24, 17, 0.09);
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            font-family: "Segoe UI", sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(217, 164, 65, 0.16), transparent 22%),
+                radial-gradient(circle at bottom right, rgba(42, 111, 106, 0.12), transparent 28%),
+                var(--bg);
+            color: var(--ink);
+        }
+        .page {
+            width: min(1180px, calc(100% - 40px));
+            margin: 0 auto;
+            padding: 32px 0 56px;
+        }
+        .hero {
+            background: linear-gradient(135deg, #12253b, #224969 55%, #2a6f6a);
+            color: #f7f0e7;
+            border-radius: 28px;
+            padding: 32px;
+            box-shadow: var(--shadow);
+        }
+        .hero h1 {
+            margin: 10px 0 12px;
+            font-size: clamp(2rem, 4vw, 3.4rem);
+        }
+        .eyebrow {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.12);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+        .hero-grid {
+            display: grid;
+            gap: 18px;
+            grid-template-columns: 1.2fr 0.8fr;
+            margin-top: 22px;
+        }
+        .hero-grid ul {
+            margin: 0;
+            padding-left: 18px;
+            line-height: 1.7;
+        }
+        .logo {
+            width: 130px;
+            max-width: 100%;
+            border-radius: 14px;
+            background: white;
+            padding: 8px;
+        }
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
+            margin: 24px 0;
+        }
+        .metric, .card {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            box-shadow: var(--shadow);
+        }
+        .metric {
+            padding: 18px 20px;
+        }
+        .metric span {
+            display: block;
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+        .metric strong {
+            font-size: 1.35rem;
+        }
+        .section-title {
+            margin: 36px 0 18px;
+            font-size: 1.7rem;
+        }
+        .two-col {
+            display: grid;
+            gap: 18px;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+        .card {
+            padding: 24px;
+        }
+        .card h3 {
+            margin: 0 0 10px;
+        }
+        .card p, .card li {
+            line-height: 1.7;
+            color: #2f3f4f;
+        }
+        .chart-card {
+            display: grid;
+            gap: 18px;
+            grid-template-columns: 0.95fr 1.05fr;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+        .snapshot-sequence {
+            margin: 0;
+            padding-left: 22px;
+        }
+        .snapshot-sequence li {
+            margin-bottom: 12px;
+            line-height: 1.7;
+        }
+        .snapshot-grid {
+            display: grid;
+            gap: 18px;
+        }
+        .snapshot-card {
+            display: grid;
+            gap: 18px;
+            grid-template-columns: 0.92fr 1.08fr;
+            align-items: center;
+            margin-bottom: 0;
+        }
+        .snapshot-card img {
+            width: 100%;
+            border-radius: 18px;
+            border: 1px solid var(--line);
+            background: white;
+        }
+        .chart-card img {
+            width: 100%;
+            border-radius: 18px;
+            border: 1px solid var(--line);
+            background: white;
+        }
+        .file-ref {
+            color: var(--brand);
+            font-weight: 700;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--line);
+            text-align: left;
+        }
+        th {
+            color: var(--muted);
+            font-size: 13px;
+        }
+        .code-block {
+            margin-bottom: 12px;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            background: white;
+            overflow: hidden;
+        }
+        .code-block summary {
+            cursor: pointer;
+            padding: 16px 18px;
+            font-weight: 700;
+            background: #f8efe4;
+        }
+        .code-block pre {
+            margin: 0;
+            padding: 18px;
+            overflow: auto;
+            font-size: 12px;
+            line-height: 1.5;
+            background: #fffdf9;
+        }
+        @media (max-width: 860px) {
+            .hero-grid,
+            .chart-card,
+            .snapshot-card {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <section class="hero">
+            <p class="eyebrow">Auto-generated project package</p>
+            <h1>Indian Union Budget Analysis</h1>
+            <p>This report package was created from the current project files to provide a submission-ready overview with 10 graphs, implementation notes, dataset details, and the full project code appendix.</p>
+            <div class="hero-grid">
+                <div>
+                    <ul>
+                        <li>Team: Prince Kumar (250101370075); Abhinav Kumar (250101370064); Shivam Kumar (250101370072); Kadagala Kiran (250101370068)</li>
+                        <li>Guide: Subhankanta Panda</li>
+                        <li>Dataset rows: 722</li>
+                        <li>Ministries/Departments: 69</li>
+                        <li>Schemes: 709</li>
+                        <li>Code appendix file: full_project_code.txt</li>
+                    </ul>
+                </div>
+                <div><img src="cutm-logo.jpeg" alt="CUTM logo" class="logo" /></div>
+            </div>
+        </section>
+
+        <div class="metrics"><div class='metric'><span>Actual 2021-22</span><strong>12.10 lakh crore</strong></div><div class='metric'><span>Budget 2022-23</span><strong>11.81 lakh crore</strong></div><div class='metric'><span>Revised 2022-23</span><strong>14.12 lakh crore</strong></div><div class='metric'><span>Budget 2023-24</span><strong>14.68 lakh crore</strong></div></div>
+
+        <h2 class="section-title">Project Summary</h2>
+        <div class="two-col">
+            <section class="card">
+                <h3>What the project does</h3>
+                <p>The project analyzes Indian Union Budget allocation data across four fiscal views and presents the results in both notebook and dashboard formats. The current implementation includes data cleaning, grouped ministry summaries, KPI cards, interactive tables, and multiple visualization families.</p>
+            </section>
+            <section class="card">
+                <h3>Main technologies</h3>
+                <p>Python, pandas, Matplotlib, Seaborn, Plotly, Dash, Jupyter Notebook, and a styled asset layer in CSS. The dashboard code currently defines a broad set of visualizations while this report curates 10 of them into a compact document.</p>
+            </section>
+            <section class="card">
+                <h3>Dataset and scope</h3>
+                <p>The dataset tracks revenue, capital, and total allocations for Actual 2021-22, Budget 2022-23, Revised 2022-23, and Budget 2023-24. The analysis can be viewed at all-ministry level or drilled down into specific ministries and schemes.</p>
+            </section>
+            <section class="card">
+                <h3>Run instructions</h3>
+                <p>Install dependencies with <code>python3 -m pip install -r requirements.txt</code>. Run the dashboard using <code>python3 app.py</code> or open the notebook files in Jupyter / Anaconda Navigator for notebook-based exploration.</p>
+            </section>
+        </div>
+
+        <h2 class="section-title">Interface Output Sequence</h2>
+        <section class="card">
+            <p>The interface screens below are arranged in the same order as the user-facing flow defined in the application: welcome page, secure sign-in, dashboard spotlight, and the final ranked data table.</p>
+            <ol class="snapshot-sequence"><li><strong>Screen 1:</strong> Interface Home Page - Landing page presenting the project identity, institution details, contributor list, faculty guide information, and top-level budget indicators.</li><li><strong>Screen 2:</strong> Secure Workspace Sign-In - Authentication screen combining secure-access messaging, key workspace metrics, and protected username and password fields for dashboard entry.</li><li><strong>Screen 3:</strong> Executive Spotlight and KPI Summary - Primary analytics section showing the live spotlight charts, quick comparisons, and adaptive KPI cards for the currently selected fiscal lens.</li><li><strong>Screen 4:</strong> Data Snapshot Ranked Table - Ranked tabular view for the active portfolio selection, including scheme counts, revenue, capital, total allocation, and capital-share comparison.</li></ol>
+        </section>
+        <div class="snapshot-grid">
+        <section class="card snapshot-card">
+            <div class="snapshot-copy">
+                <p class="eyebrow">Screen 1</p>
+                <h3>Interface Home Page</h3>
+                <p>Landing page presenting the project identity, institution details, contributor list, faculty guide information, and top-level budget indicators.</p>
+                <p class="file-ref">Saved file: output_snapshots/01_interface_home_page.png</p>
+            </div>
+            <img src="output_snapshots/01_interface_home_page.png" alt="Interface Home Page" />
+        </section>
+        
+        <section class="card snapshot-card">
+            <div class="snapshot-copy">
+                <p class="eyebrow">Screen 2</p>
+                <h3>Secure Workspace Sign-In</h3>
+                <p>Authentication screen combining secure-access messaging, key workspace metrics, and protected username and password fields for dashboard entry.</p>
+                <p class="file-ref">Saved file: output_snapshots/02_secure_workspace_signin.png</p>
+            </div>
+            <img src="output_snapshots/02_secure_workspace_signin.png" alt="Secure Workspace Sign-In" />
+        </section>
+        
+        <section class="card snapshot-card">
+            <div class="snapshot-copy">
+                <p class="eyebrow">Screen 3</p>
+                <h3>Executive Spotlight and KPI Summary</h3>
+                <p>Primary analytics section showing the live spotlight charts, quick comparisons, and adaptive KPI cards for the currently selected fiscal lens.</p>
+                <p class="file-ref">Saved file: output_snapshots/03_executive_spotlight_kpi_summary.png</p>
+            </div>
+            <img src="output_snapshots/03_executive_spotlight_kpi_summary.png" alt="Executive Spotlight and KPI Summary" />
+        </section>
+        
+        <section class="card snapshot-card">
+            <div class="snapshot-copy">
+                <p class="eyebrow">Screen 4</p>
+                <h3>Data Snapshot Ranked Table</h3>
+                <p>Ranked tabular view for the active portfolio selection, including scheme counts, revenue, capital, total allocation, and capital-share comparison.</p>
+                <p class="file-ref">Saved file: output_snapshots/04_data_snapshot_ranked_table.png</p>
+            </div>
+            <img src="output_snapshots/04_data_snapshot_ranked_table.png" alt="Data Snapshot Ranked Table" />
+        </section>
+        </div>
+
+        <h2 class="section-title">10 Graphs</h2>
+        
+        <section class="card chart-card">
+            <div class="chart-copy">
+                <p class="eyebrow">Graph 1</p>
+                <h3>Total Budget Trend Across Fiscal Views</h3>
+                <p>The highest aggregate allocation appears in Budget 2023-24 at 14.68 lakh crore, and the overall change from the first to the last fiscal view is 2.58 lakh crore.</p>
+                <p class="file-ref">Saved file: charts/01_total_budget_trend.png</p>
+            </div>
+            <img src="charts/01_total_budget_trend.png" alt="Total Budget Trend Across Fiscal Views" />
+        </section>
+        
+        <section class="card chart-card">
+            <div class="chart-copy">
+                <p class="eyebrow">Graph 2</p>
+                <h3>Revenue and Capital Composition by Fiscal View</h3>
+                <p>Revenue expenditure remains the dominant component. In Budget 2023-24, revenue accounts for 47.4% of the total allocation.</p>
+                <p class="file-ref">Saved file: charts/02_revenue_capital_stacked_bar.png</p>
+            </div>
+            <img src="charts/02_revenue_capital_stacked_bar.png" alt="Revenue and Capital Composition by Fiscal View" />
+        </section>
+        
+        <section class="card chart-card">
+            <div class="chart-copy">
+                <p class="eyebrow">Graph 3</p>
+                <h3>Budget 2023-24 Revenue vs Capital Mix</h3>
+                <p>For Budget 2023-24, the combined allocation is 14.68 lakh crore with revenue at 47.4% and capital at 52.6%.</p>
+                <p class="file-ref">Saved file: charts/03_budget_2023_mix_pie.png</p>
+            </div>
+            <img src="charts/03_budget_2023_mix_pie.png" alt="Budget 2023-24 Revenue vs Capital Mix" />
+        </section>
+        
+        <section class="card chart-card">
+            <div class="chart-copy">
+                <p class="eyebrow">Graph 4</p>
+                <h3>Top 10 Ministries by Budget 2023-24 Allocation</h3>
+                <p>The leading ministry is Ministry of Road Transport and Highways, with 2.70 lakh crore allocated in Budget 2023-24.</p>
+                <p class="file-ref">Saved file: charts/04_top_10_ministries_bar.png</p>
+            </div>
+            <img src="charts/04_top_10_ministries_bar.png" alt="Top 10 Ministries by Budget 2023-24 Allocation" />
+        </section>
+        
+        <section class="card chart-card">
+            <div class="chart-copy">
+                <p class="eyebrow">Graph 5</p>
+                <h3>Top 10 Ministries Across All Fiscal Views</h3>
+                <p>The heatmap shows that the same high-value ministries continue to dominate across the four budget views, but the intensity still changes period by period, which is useful for spotting shifts in priority.</p>
+                <p class="file-ref">Saved file: charts/05_top_10_ministries_heatmap.png</p>
+            </div>
+            <img src="charts/05_top_10_ministries_heatmap.png" alt="Top 10 Ministries Across All Fiscal Views" />
+        </section>
+        
+        <section class="card chart-card">
+            <div class="chart-copy">
+                <p class="eyebrow">Graph 6</p>
+                <h3>Change in Aggregate Allocation Between Fiscal Views</h3>
+                <p>The sharpest movement occurs at Revised 2022-23, where the aggregate allocation changes by 2.31 lakh crore relative to the previous fiscal view.</p>
+                <p class="file-ref">Saved file: charts/06_allocation_change_bar.png</p>
+            </div>
+            <img src="charts/06_allocation_change_bar.png" alt="Change in Aggregate Allocation Between Fiscal Views" />
+        </section>
+        
+        <section class="card chart-card">
+            <div class="chart-copy">
+                <p class="eyebrow">Graph 7</p>
+                <h3>Revenue vs Capital Allocation by Ministry (Budget 2023-24)</h3>
+                <p>The ministry-level revenue and capital allocations show a correlation of -0.04, which indicates that larger ministries generally remain large across both expenditure types.</p>
+                <p class="file-ref">Saved file: charts/07_revenue_capital_scatter.png</p>
+            </div>
+            <img src="charts/07_revenue_capital_scatter.png" alt="Revenue vs Capital Allocation by Ministry (Budget 2023-24)" />
+        </section>
+        
+        <section class="card chart-card">
+            <div class="chart-copy">
+                <p class="eyebrow">Graph 8</p>
+                <h3>Top Categories by Budget 2023-24 Allocation</h3>
+                <p>The category with the largest total allocation is Demand No. 86, at 2.70 lakh crore in Budget 2023-24.</p>
+                <p class="file-ref">Saved file: charts/08_top_categories_bar.png</p>
+            </div>
+            <img src="charts/08_top_categories_bar.png" alt="Top Categories by Budget 2023-24 Allocation" />
+        </section>
+        
+        <section class="card chart-card">
+            <div class="chart-copy">
+                <p class="eyebrow">Graph 9</p>
+                <h3>Top 10 Schemes Inside Ministry of Road Transport and Highways</h3>
+                <p>Within the highest-funded ministry, the leading scheme is National Highways Authority of India, with 1.62 lakh crore allocated in Budget 2023-24.</p>
+                <p class="file-ref">Saved file: charts/09_top_schemes_in_top_ministry.png</p>
+            </div>
+            <img src="charts/09_top_schemes_in_top_ministry.png" alt="Top 10 Schemes Inside Ministry of Road Transport and Highways" />
+        </section>
+        
+        <section class="card chart-card">
+            <div class="chart-copy">
+                <p class="eyebrow">Graph 10</p>
+                <h3>Distribution of Ministry Allocations Across Fiscal Views</h3>
+                <p>The boxplot highlights a strongly skewed distribution, which means a few ministries receive very large allocations while most others stay clustered much lower.</p>
+                <p class="file-ref">Saved file: charts/10_ministry_distribution_boxplot.png</p>
+            </div>
+            <img src="charts/10_ministry_distribution_boxplot.png" alt="Distribution of Ministry Allocations Across Fiscal Views" />
+        </section>
+        
+
+        <h2 class="section-title">Project File Inventory</h2>
+        <section class="card">
+            <table>
+                <thead>
+                    <tr><th>File</th><th>Approx. lines exported</th></tr>
+                </thead>
+                <tbody><tr><td>app.py</td><td>2864</td></tr><tr><td>assets/styles.css</td><td>1579</td></tr><tr><td>README.md</td><td>56</td></tr><tr><td>requirements.txt</td><td>6</td></tr><tr><td>Indian_Union_Budget_Analysis.ipynb</td><td>217</td></tr><tr><td>app.ipynb</td><td>2867</td></tr></tbody>
+            </table>
+        </section>
+
+        <h2 class="section-title">Full Project Code</h2>
+        <section class="card">
+            <p>The following sections include the current project source content used to generate this report. A plain text bundle is also saved separately as <code>full_project_code.txt</code>.</p>
+        </section>
+        
+            <details class="code-block">
+                <summary>app.ipynb</summary>
+                <pre># app.ipynb
+
+# Code Cell 1
+import base64
+import io
+import os
+import socket
+from pathlib import Path
+
+import pandas as pd
+
+try:
+    BASE_DIR = Path(__file__).resolve().parent
+except NameError:
+    BASE_DIR = Path.cwd()
+MPL_CACHE_DIR = BASE_DIR / &quot;.cache&quot; / &quot;matplotlib&quot;
+MPL_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+os.environ.setdefault(&quot;MPLCONFIGDIR&quot;, str(MPL_CACHE_DIR))
+
+import matplotlib
+
+matplotlib.use(&quot;Agg&quot;)
+
+import matplotlib.pyplot as plt
+import matplotlib.ticker as mtick
+import plotly.express as px
+import plotly.graph_objects as go
+import seaborn as sns
+from dash import Dash, Input, Output, State, dash_table, dcc, html, no_update
+
+
+DATA_PATH = BASE_DIR / &quot;data&quot; / &quot;indian_union_budget_fy_21_22_to_23_24.csv&quot;
+ALL_SCOPES = &quot;__all__&quot;
+VALID_USERNAME = os.getenv(&quot;DASH_ADMIN_USER&quot;, &quot;admin&quot;)
+VALID_PASSWORD = os.getenv(&quot;DASH_ADMIN_PASSWORD&quot;, &quot;budget2024&quot;)
+DEFAULT_DASH_PORT = int(os.getenv(&quot;DASH_PORT&quot;, &quot;8210&quot;))
+
+TEAM_MEMBERS = [
+    (&quot;Prince Kumar&quot;, &quot;250101370075&quot;),
+    (&quot;Abhinav Kumar&quot;, &quot;250101370064&quot;),
+    (&quot;Shivam Kumar&quot;, &quot;250101370072&quot;),
+    (&quot;Kadagala Kiran&quot;, &quot;250101370068&quot;),
+]
+PROJECT_GUIDE = &quot;Subhankanta Panda&quot;
+
+YEAR_CONFIG = {
+    &quot;actual&quot;: {
+        &quot;label&quot;: &quot;Actual 2021-22&quot;,
+        &quot;revenue&quot;: &quot;actual_2021_2022_revenue&quot;,
+        &quot;capital&quot;: &quot;actual_2021_2022_capital&quot;,
+        &quot;total&quot;: &quot;actual_2021_2022_total&quot;,
+    },
+    &quot;budget22&quot;: {
+        &quot;label&quot;: &quot;Budget 2022-23&quot;,
+        &quot;revenue&quot;: &quot;budget_2022_2023_revenue&quot;,
+        &quot;capital&quot;: &quot;budget_2022_2023_capital&quot;,
+        &quot;total&quot;: &quot;budget_2022_2023_total&quot;,
+    },
+    &quot;revised22&quot;: {
+        &quot;label&quot;: &quot;Revised 2022-23&quot;,
+        &quot;revenue&quot;: &quot;revised_2022_2023_revenue&quot;,
+        &quot;capital&quot;: &quot;revised_2022_2023_capital&quot;,
+        &quot;total&quot;: &quot;revised_2022_2023_total&quot;,
+    },
+    &quot;budget23&quot;: {
+        &quot;label&quot;: &quot;Budget 2023-24&quot;,
+        &quot;revenue&quot;: &quot;budget_2023_2024_revenue&quot;,
+        &quot;capital&quot;: &quot;budget_2023_2024_capital&quot;,
+        &quot;total&quot;: &quot;budget_2023_2024_total&quot;,
+    },
+}
+YEAR_ORDER = list(YEAR_CONFIG.keys())
+PLOTLY_SCALE = [&quot;#ffd166&quot;, &quot;#ef476f&quot;, &quot;#118ab2&quot;, &quot;#073b4c&quot;]
+MATPLOTLIB_OPTIONS = [
+    {&quot;label&quot;: &quot;Allocation Mix Pie&quot;, &quot;value&quot;: &quot;pie&quot;},
+    {&quot;label&quot;: &quot;Top Allocation Stem Plot&quot;, &quot;value&quot;: &quot;stem&quot;},
+    {&quot;label&quot;: &quot;Fiscal Trend Line&quot;, &quot;value&quot;: &quot;line&quot;},
+    {&quot;label&quot;: &quot;Revenue vs Capital Area Chart&quot;, &quot;value&quot;: &quot;area&quot;},
+    {&quot;label&quot;: &quot;Revenue vs Capital Stacked Bar&quot;, &quot;value&quot;: &quot;stacked&quot;},
+    {&quot;label&quot;: &quot;Lollipop Ranking&quot;, &quot;value&quot;: &quot;lollipop&quot;},
+    {&quot;label&quot;: &quot;Revenue vs Capital Share&quot;, &quot;value&quot;: &quot;sharebar&quot;},
+    {&quot;label&quot;: &quot;Period Change Bars&quot;, &quot;value&quot;: &quot;delta&quot;},
+]
+PLOTLY_OPTIONS = [
+    {&quot;label&quot;: &quot;Funnel Chart&quot;, &quot;value&quot;: &quot;funnel&quot;},
+    {&quot;label&quot;: &quot;Scatter Plot&quot;, &quot;value&quot;: &quot;scatter&quot;},
+    {&quot;label&quot;: &quot;Ranked Bar Chart&quot;, &quot;value&quot;: &quot;bar&quot;},
+    {&quot;label&quot;: &quot;Treemap&quot;, &quot;value&quot;: &quot;treemap&quot;},
+    {&quot;label&quot;: &quot;Sunburst&quot;, &quot;value&quot;: &quot;sunburst&quot;},
+    {&quot;label&quot;: &quot;Multi-Line Trend&quot;, &quot;value&quot;: &quot;trend&quot;},
+    {&quot;label&quot;: &quot;Waterfall Change View&quot;, &quot;value&quot;: &quot;waterfall&quot;},
+    {&quot;label&quot;: &quot;Revenue-Capital Polar&quot;, &quot;value&quot;: &quot;polar&quot;},
+]
+SEABORN_OPTIONS = [
+    {&quot;label&quot;: &quot;Boxplot&quot;, &quot;value&quot;: &quot;box&quot;},
+    {&quot;label&quot;: &quot;Histplot&quot;, &quot;value&quot;: &quot;hist&quot;},
+    {&quot;label&quot;: &quot;Heatmap&quot;, &quot;value&quot;: &quot;heatmap&quot;},
+    {&quot;label&quot;: &quot;Violin Plot&quot;, &quot;value&quot;: &quot;violin&quot;},
+    {&quot;label&quot;: &quot;Strip Plot&quot;, &quot;value&quot;: &quot;strip&quot;},
+    {&quot;label&quot;: &quot;Point Plot&quot;, &quot;value&quot;: &quot;point&quot;},
+    {&quot;label&quot;: &quot;Swarm Plot&quot;, &quot;value&quot;: &quot;swarm&quot;},
+    {&quot;label&quot;: &quot;ECDF Curve&quot;, &quot;value&quot;: &quot;ecdf&quot;},
+]
+SPOTLIGHT_GRAPH_COUNT = 3
+TOTAL_GRAPH_COUNT = len(MATPLOTLIB_OPTIONS) + len(PLOTLY_OPTIONS) + len(SEABORN_OPTIONS) + SPOTLIGHT_GRAPH_COUNT
+
+
+def clean_text(value):
+    text = &quot;&quot; if pd.isna(value) else str(value)
+    text = text.replace(&quot;\xa0&quot;, &quot; &quot;)
+    return &quot; &quot;.join(text.split())
+
+
+def shorten_text(value, limit=42):
+    text = clean_text(value)
+    if len(text) &lt;= limit:
+        return text
+    return f&quot;{text[: limit - 3].rstrip()}...&quot;
+
+
+def format_budget(amount):
+    if amount &gt;= 100000:
+        return f&quot;Rs. {amount / 100000:,.2f} lakh crore&quot;
+    return f&quot;Rs. {amount:,.2f} crore&quot;
+
+
+def compact_budget(amount):
+    if amount &gt;= 100000:
+        return f&quot;{amount / 100000:.2f} LC&quot;
+    if amount &gt;= 1000:
+        return f&quot;{amount / 1000:.1f}K Cr&quot;
+    return f&quot;{amount:.0f} Cr&quot;
+
+
+def budget_tick_formatter(value, _):
+    return compact_budget(value)
+
+
+def fig_to_uri(fig):
+    buffer = io.BytesIO()
+    fig.tight_layout()
+    fig.savefig(
+        buffer,
+        format=&quot;png&quot;,
+        dpi=160,
+        bbox_inches=&quot;tight&quot;,
+        facecolor=fig.get_facecolor(),
+    )
+    plt.close(fig)
+    buffer.seek(0)
+    encoded = base64.b64encode(buffer.read()).decode(&quot;utf-8&quot;)
+    return f&quot;data:image/png;base64,{encoded}&quot;
+
+
+def get_available_port(start_port=DEFAULT_DASH_PORT, max_tries=40):
+    for port in range(start_port, start_port + max_tries):
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
+            sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+            try:
+                sock.bind((&quot;127.0.0.1&quot;, port))
+            except OSError:
+                continue
+            return port
+    return start_port
+
+
+def run_dashboard_in_notebook(app_instance, mode=&quot;external&quot;):
+    &quot;&quot;&quot;
+    Stable Jupyter runner.
+    Re-running the notebook reuses the same primary port so old tabs do not
+    drift onto stale app instances.
+    Default mode is external so the notebook shows a browser link instead of
+    embedding the app inline.
+    &quot;&quot;&quot;
+    launch_mode = &quot;external&quot; if mode in {&quot;external&quot;, &quot;link&quot;} else mode
+    run_kwargs = {
+        &quot;debug&quot;: False,
+        &quot;jupyter_mode&quot;: launch_mode,
+        &quot;jupyter_height&quot;: 960,
+        &quot;dev_tools_hot_reload&quot;: False,
+        &quot;dev_tools_ui&quot;: False,
+    }
+
+    launch_port = DEFAULT_DASH_PORT
+    try:
+        app_instance.run(port=launch_port, **run_kwargs)
+    except OSError:
+        launch_port = get_available_port(start_port=DEFAULT_DASH_PORT + 1)
+        print(f&quot;Primary port {DEFAULT_DASH_PORT} is busy, using {launch_port} instead.&quot;)
+        app_instance.run(port=launch_port, **run_kwargs)
+
+    if launch_mode == &quot;external&quot;:
+        launch_url = f&quot;http://127.0.0.1:{launch_port}/&quot;
+        try:
+            from IPython.display import HTML, display
+
+            display(
+                HTML(
+                    f&#x27;&lt;div style=&quot;margin-top: 12px;&quot;&gt;&#x27;
+                    f&#x27;&lt;a href=&quot;{launch_url}&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;&#x27;
+                    &quot;Open dashboard in a new browser tab&quot;
+                    &quot;&lt;/a&gt;&lt;/div&gt;&quot;
+                )
+            )
+        except Exception:
+            print(f&quot;Open dashboard in a new browser tab: {launch_url}&quot;)
+
+
+def load_budget_data(path):
+    if not path.exists():
+        raise FileNotFoundError(f&quot;Dataset not found at {path}&quot;)
+
+    raw_df = pd.read_csv(path)
+    renamed_df = raw_df.copy()
+    renamed_df.columns = [clean_text(column).replace(&quot;\n&quot;, &quot; &quot;) for column in renamed_df.columns]
+
+    rename_map = {
+        renamed_df.columns[0]: &quot;category&quot;,
+        renamed_df.columns[1]: &quot;serial_no&quot;,
+        renamed_df.columns[2]: &quot;ministry_department&quot;,
+        renamed_df.columns[3]: &quot;scheme&quot;,
+        renamed_df.columns[4]: &quot;actual_2021_2022_revenue&quot;,
+        renamed_df.columns[5]: &quot;actual_2021_2022_capital&quot;,
+        renamed_df.columns[6]: &quot;actual_2021_2022_total&quot;,
+        renamed_df.columns[7]: &quot;budget_2022_2023_revenue&quot;,
+        renamed_df.columns[8]: &quot;budget_2022_2023_capital&quot;,
+        renamed_df.columns[9]: &quot;budget_2022_2023_total&quot;,
+        renamed_df.columns[10]: &quot;revised_2022_2023_revenue&quot;,
+        renamed_df.columns[11]: &quot;revised_2022_2023_capital&quot;,
+        renamed_df.columns[12]: &quot;revised_2022_2023_total&quot;,
+        renamed_df.columns[13]: &quot;budget_2023_2024_revenue&quot;,
+        renamed_df.columns[14]: &quot;budget_2023_2024_capital&quot;,
+        renamed_df.columns[15]: &quot;budget_2023_2024_total&quot;,
+    }
+
+    df = renamed_df.rename(columns=rename_map)
+
+    for column in [&quot;category&quot;, &quot;ministry_department&quot;, &quot;scheme&quot;]:
+        df[column] = df[column].map(clean_text)
+
+    df[&quot;serial_no&quot;] = pd.to_numeric(df[&quot;serial_no&quot;], errors=&quot;coerce&quot;).fillna(0).astype(int)
+
+    numeric_columns = [column for column in df.columns if column not in {&quot;category&quot;, &quot;serial_no&quot;, &quot;ministry_department&quot;, &quot;scheme&quot;}]
+    for column in numeric_columns:
+        df[column] = pd.to_numeric(df[column], errors=&quot;coerce&quot;).fillna(0.0)
+
+    return df
+
+
+def build_department_summary(df):
+    summary = (
+        df.groupby(&quot;ministry_department&quot;, as_index=False)
+        .agg(
+            scheme_count=(&quot;scheme&quot;, &quot;nunique&quot;),
+            actual_2021_2022_revenue=(&quot;actual_2021_2022_revenue&quot;, &quot;sum&quot;),
+            actual_2021_2022_capital=(&quot;actual_2021_2022_capital&quot;, &quot;sum&quot;),
+            actual_2021_2022_total=(&quot;actual_2021_2022_total&quot;, &quot;sum&quot;),
+            budget_2022_2023_revenue=(&quot;budget_2022_2023_revenue&quot;, &quot;sum&quot;),
+            budget_2022_2023_capital=(&quot;budget_2022_2023_capital&quot;, &quot;sum&quot;),
+            budget_2022_2023_total=(&quot;budget_2022_2023_total&quot;, &quot;sum&quot;),
+            revised_2022_2023_revenue=(&quot;revised_2022_2023_revenue&quot;, &quot;sum&quot;),
+            revised_2022_2023_capital=(&quot;revised_2022_2023_capital&quot;, &quot;sum&quot;),
+            revised_2022_2023_total=(&quot;revised_2022_2023_total&quot;, &quot;sum&quot;),
+            budget_2023_2024_revenue=(&quot;budget_2023_2024_revenue&quot;, &quot;sum&quot;),
+            budget_2023_2024_capital=(&quot;budget_2023_2024_capital&quot;, &quot;sum&quot;),
+            budget_2023_2024_total=(&quot;budget_2023_2024_total&quot;, &quot;sum&quot;),
+        )
+        .sort_values(&quot;budget_2023_2024_total&quot;, ascending=False)
+        .reset_index(drop=True)
+    )
+    return summary
+
+
+def build_overall_totals(df):
+    totals = {
+        &quot;ministry_department&quot;: &quot;All Ministries / Departments&quot;,
+        &quot;scheme_count&quot;: int(df[&quot;scheme&quot;].nunique()),
+    }
+    for config in YEAR_CONFIG.values():
+        totals[config[&quot;revenue&quot;]] = float(df[config[&quot;revenue&quot;]].sum())
+        totals[config[&quot;capital&quot;]] = float(df[config[&quot;capital&quot;]].sum())
+        totals[config[&quot;total&quot;]] = float(df[config[&quot;total&quot;]].sum())
+    return pd.Series(totals)
+
+
+BUDGET_DF = load_budget_data(DATA_PATH)
+DEPARTMENT_SUMMARY = build_department_summary(BUDGET_DF)
+OVERALL_TOTALS = build_overall_totals(BUDGET_DF)
+LATEST_YEAR_KEY = &quot;budget23&quot;
+TOP_DEPARTMENT_ROW = DEPARTMENT_SUMMARY.nlargest(1, YEAR_CONFIG[LATEST_YEAR_KEY][&quot;total&quot;]).iloc[0]
+
+SCOPE_OPTIONS = [{&quot;label&quot;: &quot;All Ministries / Departments&quot;, &quot;value&quot;: ALL_SCOPES}] + [
+    {&quot;label&quot;: name, &quot;value&quot;: name} for name in sorted(DEPARTMENT_SUMMARY[&quot;ministry_department&quot;].tolist())
+]
+
+
+def resolve_scope_totals(scope):
+    if scope == ALL_SCOPES:
+        return OVERALL_TOTALS
+
+    match = DEPARTMENT_SUMMARY[DEPARTMENT_SUMMARY[&quot;ministry_department&quot;].eq(scope)]
+    if not match.empty:
+        return match.iloc[0]
+    return OVERALL_TOTALS
+
+
+def get_scope_frame(scope):
+    if scope == ALL_SCOPES:
+        return DEPARTMENT_SUMMARY.copy(), &quot;ministry_department&quot;, &quot;ministries / departments&quot;
+
+    scoped_df = BUDGET_DF[BUDGET_DF[&quot;ministry_department&quot;].eq(scope)].copy()
+    return scoped_df, &quot;scheme&quot;, &quot;schemes&quot;
+
+
+def current_columns(year_key):
+    config = YEAR_CONFIG[year_key]
+    return config[&quot;revenue&quot;], config[&quot;capital&quot;], config[&quot;total&quot;], config[&quot;label&quot;]
+
+
+def scope_title(scope):
+    return &quot;All Ministries / Departments&quot; if scope == ALL_SCOPES else scope
+
+
+def build_meta_strip(items):
+    return html.Div(
+        className=&quot;meta-strip&quot;,
+        children=[html.Span(item, className=&quot;meta-pill&quot;) for item in items],
+    )
+
+
+def build_signal_band(items, class_name=&quot;signal-band&quot;):
+    return html.Div(
+        className=class_name,
+        children=[
+            html.Div(
+                className=&quot;signal-card&quot;,
+                children=[
+                    html.P(label),
+                    html.H4(value),
+                ],
+            )
+            for label, value in items
+        ],
+    )
+
+
+def build_year_summary(scope):
+    selected = resolve_scope_totals(scope)
+    return pd.DataFrame(
+        [
+            {
+                &quot;year_key&quot;: key,
+                &quot;year_label&quot;: config[&quot;label&quot;],
+                &quot;revenue&quot;: selected[config[&quot;revenue&quot;]],
+                &quot;capital&quot;: selected[config[&quot;capital&quot;]],
+                &quot;total&quot;: selected[config[&quot;total&quot;]],
+            }
+            for key, config in YEAR_CONFIG.items()
+        ]
+    )
+
+
+def build_period_matrix(scope, top_n):
+    total_columns = [YEAR_CONFIG[key][&quot;total&quot;] for key in YEAR_ORDER]
+    chart_df, label_column, unit_label = get_scope_frame(scope)
+    matrix_df = chart_df[[label_column] + total_columns].copy()
+    matrix_df = matrix_df[matrix_df[total_columns].sum(axis=1) &gt; 0]
+    matrix_df[&quot;latest_sort&quot;] = matrix_df[YEAR_CONFIG[LATEST_YEAR_KEY][&quot;total&quot;]]
+    matrix_df = matrix_df.nlargest(top_n, &quot;latest_sort&quot;).drop(columns=&quot;latest_sort&quot;)
+    matrix_df = matrix_df.set_index(label_column)
+    matrix_df.columns = [YEAR_CONFIG[key][&quot;label&quot;] for key in YEAR_ORDER]
+    return matrix_df, unit_label
+
+
+def build_distribution_frame(scope):
+    total_columns = [YEAR_CONFIG[key][&quot;total&quot;] for key in YEAR_ORDER]
+    label_map = {YEAR_CONFIG[key][&quot;total&quot;]: YEAR_CONFIG[key][&quot;label&quot;] for key in YEAR_ORDER}
+    chart_df, label_column, unit_label = get_scope_frame(scope)
+
+    melt_df = chart_df[[label_column] + total_columns].melt(
+        id_vars=[label_column],
+        value_vars=total_columns,
+        var_name=&quot;year_column&quot;,
+        value_name=&quot;budget_total&quot;,
+    )
+    melt_df[&quot;year_label&quot;] = melt_df[&quot;year_column&quot;].map(label_map)
+    melt_df = melt_df[melt_df[&quot;budget_total&quot;] &gt;= 0].copy()
+    return melt_df, label_column, unit_label
+
+
+def create_stat_card(label, value, note, accent):
+    return html.Div(
+        className=f&quot;kpi-card accent-{accent}&quot;,
+        children=[
+            html.P(label, className=&quot;kpi-label&quot;),
+            html.H3(value, className=&quot;kpi-value&quot;),
+            html.P(note, className=&quot;kpi-note&quot;),
+        ],
+    )
+
+
+def build_kpi_cards(scope, year_key):
+    revenue_col, capital_col, total_col, year_label = current_columns(year_key)
+    selected = resolve_scope_totals(scope)
+
+    if scope == ALL_SCOPES:
+        leader = DEPARTMENT_SUMMARY.nlargest(1, total_col).iloc[0]
+        total_value = selected[total_col]
+        revenue_share = selected[revenue_col] / total_value if total_value else 0
+        capital_share = selected[capital_col] / total_value if total_value else 0
+        leader_share = leader[total_col] / total_value if total_value else 0
+        return [
+            create_stat_card(
+                f&quot;{year_label} Envelope&quot;,
+                format_budget(total_value),
+                &quot;Combined allocation across the full dataset&quot;,
+                &quot;neutral&quot;,
+            ),
+            create_stat_card(
+                &quot;Revenue Allocation&quot;,
+                format_budget(selected[revenue_col]),
+                f&quot;{revenue_share:.1%} of the selected fiscal view&quot;,
+                &quot;revenue&quot;,
+            ),
+            create_stat_card(
+                &quot;Capital Allocation&quot;,
+                format_budget(selected[capital_col]),
+                f&quot;{capital_share:.1%} of the selected fiscal view&quot;,
+                &quot;capital&quot;,
+            ),
+            create_stat_card(
+                &quot;Largest Allocation&quot;,
+                shorten_text(leader[&quot;ministry_department&quot;], 30),
+                f&quot;{format_budget(leader[total_col])} and {leader_share:.1%} of total&quot;,
+                &quot;highlight&quot;,
+            ),
+        ]
+
+    scoped_df = BUDGET_DF[BUDGET_DF[&quot;ministry_department&quot;].eq(scope)].copy()
+    top_scheme = scoped_df.nlargest(1, total_col).iloc[0]
+    total_value = selected[total_col]
+    revenue_share = selected[revenue_col] / total_value if total_value else 0
+    capital_share = selected[capital_col] / total_value if total_value else 0
+    return [
+        create_stat_card(
+            &quot;Selected Scope&quot;,
+            shorten_text(scope, 34),
+            f&quot;{int(selected[&#x27;scheme_count&#x27;])} schemes in the dataset&quot;,
+            &quot;neutral&quot;,
+        ),
+        create_stat_card(
+            f&quot;{year_label} Total&quot;,
+            format_budget(total_value),
+            f&quot;Highest-value scheme: {shorten_text(top_scheme[&#x27;scheme&#x27;], 34)}&quot;,
+            &quot;highlight&quot;,
+        ),
+        create_stat_card(
+            &quot;Revenue Share&quot;,
+            f&quot;{revenue_share:.1%}&quot;,
+            format_budget(selected[revenue_col]),
+            &quot;revenue&quot;,
+        ),
+        create_stat_card(
+            &quot;Capital Share&quot;,
+            f&quot;{capital_share:.1%}&quot;,
+            format_budget(selected[capital_col]),
+            &quot;capital&quot;,
+        ),
+    ]
+
+
+def create_allocation_mix_pie(scope, year_key):
+    revenue_col, capital_col, total_col, year_label = current_columns(year_key)
+    selected = resolve_scope_totals(scope)
+    title_scope = &quot;All Ministries / Departments&quot; if scope == ALL_SCOPES else scope
+
+    values = [selected[revenue_col], selected[capital_col]]
+    total_value = sum(values)
+    if total_value == 0:
+        values = [1, 0]
+
+    fig, ax = plt.subplots(figsize=(7.2, 5.8))
+    fig.patch.set_facecolor(&quot;#fffaf4&quot;)
+
+    _, _, autotexts = ax.pie(
+        values,
+        labels=[&quot;Revenue&quot;, &quot;Capital&quot;],
+        autopct=&quot;%1.1f%%&quot;,
+        startangle=90,
+        colors=[&quot;#0f766e&quot;, &quot;#f59e0b&quot;],
+        wedgeprops={&quot;width&quot;: 0.38, &quot;edgecolor&quot;: &quot;#fffaf4&quot;, &quot;linewidth&quot;: 3},
+        textprops={&quot;fontsize&quot;: 11, &quot;color&quot;: &quot;#17324d&quot;, &quot;fontweight&quot;: &quot;bold&quot;},
+    )
+    for auto_text in autotexts:
+        auto_text.set_color(&quot;#17324d&quot;)
+
+    ax.text(
+        0,
+        0,
+        compact_budget(selected[total_col]),
+        ha=&quot;center&quot;,
+        va=&quot;center&quot;,
+        fontsize=13,
+        fontweight=&quot;bold&quot;,
+        color=&quot;#17324d&quot;,
+    )
+    ax.set_title(
+        f&quot;Allocation Mix Pie\n{year_label} | {title_scope}&quot;,
+        fontsize=16,
+        fontweight=&quot;bold&quot;,
+        color=&quot;#17324d&quot;,
+        pad=16,
+    )
+    return fig_to_uri(fig)
+
+
+def create_fiscal_trend_line(scope):
+    trend_df = build_year_summary(scope)
+    title_scope = scope_title(scope)
+
+    fig, ax = plt.subplots(figsize=(8.8, 5.8))
+    fig.patch.set_facecolor(&quot;#fffaf4&quot;)
+    ax.plot(
+        trend_df[&quot;year_label&quot;],
+        trend_df[&quot;total&quot;],
+        marker=&quot;o&quot;,
+        linewidth=3,
+        markersize=8,
+        color=&quot;#17324d&quot;,
+    )
+    ax.fill_between(trend_df[&quot;year_label&quot;], trend_df[&quot;total&quot;], color=&quot;#d9b36c&quot;, alpha=0.18)
+
+    for x_value, y_value in zip(trend_df[&quot;year_label&quot;], trend_df[&quot;total&quot;]):
+        ax.text(x_value, y_value, compact_budget(y_value), ha=&quot;center&quot;, va=&quot;bottom&quot;, fontsize=10, color=&quot;#17324d&quot;)
+
+    ax.set_title(
+        f&quot;Fiscal Trend Line\n{title_scope}&quot;,
+        fontsize=16,
+        fontweight=&quot;bold&quot;,
+        color=&quot;#17324d&quot;,
+        pad=16,
+    )
+    ax.set_xlabel(&quot;&quot;)
+    ax.set_ylabel(&quot;Budget allocation (Rs. crore)&quot;, color=&quot;#17324d&quot;)
+    ax.yaxis.set_major_formatter(mtick.FuncFormatter(budget_tick_formatter))
+    ax.grid(axis=&quot;y&quot;, linestyle=&quot;--&quot;, alpha=0.24)
+    ax.spines[&quot;top&quot;].set_visible(False)
+    ax.spines[&quot;right&quot;].set_visible(False)
+    return fig_to_uri(fig)
+
+
+def create_area_trend_chart(scope):
+    trend_df = build_year_summary(scope)
+    title_scope = scope_title(scope)
+    positions = list(range(len(trend_df)))
+
+    fig, ax = plt.subplots(figsize=(8.8, 5.8))
+    fig.patch.set_facecolor(&quot;#fffaf4&quot;)
+    ax.stackplot(
+        positions,
+        trend_df[&quot;revenue&quot;],
+        trend_df[&quot;capital&quot;],
+        labels=[&quot;Revenue&quot;, &quot;Capital&quot;],
+        colors=[&quot;#0f766e&quot;, &quot;#d7a03d&quot;],
+        alpha=0.86,
+    )
+    ax.plot(positions, trend_df[&quot;total&quot;], color=&quot;#17324d&quot;, linewidth=2.8, marker=&quot;o&quot;)
+
+    for x_value, y_value in zip(positions, trend_df[&quot;total&quot;]):
+        ax.text(x_value, y_value, compact_budget(y_value), ha=&quot;center&quot;, va=&quot;bottom&quot;, fontsize=10, color=&quot;#17324d&quot;)
+
+    ax.set_title(
+        f&quot;Revenue vs Capital Area Chart\n{title_scope}&quot;,
+        fontsize=16,
+        fontweight=&quot;bold&quot;,
+        color=&quot;#17324d&quot;,
+        pad=16,
+    )
+    ax.set_xticks(positions)
+    ax.set_xticklabels(trend_df[&quot;year_label&quot;])
+    ax.set_xlabel(&quot;&quot;)
+    ax.set_ylabel(&quot;Budget allocation (Rs. crore)&quot;, color=&quot;#17324d&quot;)
+    ax.yaxis.set_major_formatter(mtick.FuncFormatter(budget_tick_formatter))
+    ax.legend(frameon=False, ncol=2, loc=&quot;upper left&quot;)
+    ax.grid(axis=&quot;y&quot;, linestyle=&quot;--&quot;, alpha=0.2)
+    ax.spines[&quot;top&quot;].set_visible(False)
+    ax.spines[&quot;right&quot;].set_visible(False)
+    return fig_to_uri(fig)
+
+
+def create_stacked_mix_bar(scope):
+    trend_df = build_year_summary(scope)
+    title_scope = scope_title(scope)
+
+    fig, ax = plt.subplots(figsize=(8.8, 5.8))
+    fig.patch.set_facecolor(&quot;#fffaf4&quot;)
+    ax.bar(trend_df[&quot;year_label&quot;], trend_df[&quot;revenue&quot;], color=&quot;#0f766e&quot;, label=&quot;Revenue&quot;)
+    ax.bar(
+        trend_df[&quot;year_label&quot;],
+        trend_df[&quot;capital&quot;],
+        bottom=trend_df[&quot;revenue&quot;],
+        color=&quot;#d7a03d&quot;,
+        label=&quot;Capital&quot;,
+    )
+
+    totals = trend_df[&quot;revenue&quot;] + trend_df[&quot;capital&quot;]
+    for x_value, y_value in zip(trend_df[&quot;year_label&quot;], totals):
+        ax.text(x_value, y_value, compact_budget(y_value), ha=&quot;center&quot;, va=&quot;bottom&quot;, fontsize=10, color=&quot;#17324d&quot;)
+
+    ax.set_title(
+        f&quot;Revenue vs Capital Stacked Bar\n{title_scope}&quot;,
+        fontsize=16,
+        fontweight=&quot;bold&quot;,
+        color=&quot;#17324d&quot;,
+        pad=16,
+    )
+    ax.set_xlabel(&quot;&quot;)
+    ax.set_ylabel(&quot;Budget allocation (Rs. crore)&quot;, color=&quot;#17324d&quot;)
+    ax.yaxis.set_major_formatter(mtick.FuncFormatter(budget_tick_formatter))
+    ax.legend(frameon=False, ncol=2, loc=&quot;upper left&quot;)
+    ax.grid(axis=&quot;y&quot;, linestyle=&quot;--&quot;, alpha=0.2)
+    ax.spines[&quot;top&quot;].set_visible(False)
+    ax.spines[&quot;right&quot;].set_visible(False)
+    return fig_to_uri(fig)
+
+
+def create_share_comparison_chart(scope):
+    trend_df = build_year_summary(scope).copy()
+    totals = trend_df[&quot;total&quot;].replace(0, pd.NA)
+    trend_df[&quot;revenue_share&quot;] = trend_df[&quot;revenue&quot;].div(totals).fillna(0.0) * 100
+    trend_df[&quot;capital_share&quot;] = trend_df[&quot;capital&quot;].div(totals).fillna(0.0) * 100
+    title_scope = scope_title(scope)
+
+    fig, ax = plt.subplots(figsize=(8.8, 5.8))
+    fig.patch.set_facecolor(&quot;#fffaf4&quot;)
+    ax.bar(trend_df[&quot;year_label&quot;], trend_df[&quot;revenue_share&quot;], color=&quot;#0f766e&quot;, label=&quot;Revenue share&quot;)
+    ax.bar(
+        trend_df[&quot;year_label&quot;],
+        trend_df[&quot;capital_share&quot;],
+        bottom=trend_df[&quot;revenue_share&quot;],
+        color=&quot;#d7a03d&quot;,
+        label=&quot;Capital share&quot;,
+    )
+
+    for x_value, revenue_value, capital_value in zip(
+        trend_df[&quot;year_label&quot;], trend_df[&quot;revenue_share&quot;], trend_df[&quot;capital_share&quot;]
+    ):
+        ax.text(x_value, revenue_value / 2, f&quot;{revenue_value:.1f}%&quot;, ha=&quot;center&quot;, va=&quot;center&quot;, fontsize=9, color=&quot;white&quot;)
+        ax.text(
+            x_value,
+            revenue_value + (capital_value / 2),
+            f&quot;{capital_value:.1f}%&quot;,
+            ha=&quot;center&quot;,
+            va=&quot;center&quot;,
+            fontsize=9,
+            color=&quot;#17324d&quot;,
+        )
+
+    ax.set_title(
+        f&quot;Revenue vs Capital Share by Fiscal View\n{title_scope}&quot;,
+        fontsize=16,
+        fontweight=&quot;bold&quot;,
+        color=&quot;#17324d&quot;,
+        pad=16,
+    )
+    ax.set_xlabel(&quot;&quot;)
+    ax.set_ylabel(&quot;Share of total allocation (%)&quot;, color=&quot;#17324d&quot;)
+    ax.set_ylim(0, 100)
+    ax.legend(frameon=False, ncol=2, loc=&quot;upper left&quot;)
+    ax.grid(axis=&quot;y&quot;, linestyle=&quot;--&quot;, alpha=0.2)
+    ax.spines[&quot;top&quot;].set_visible(False)
+    ax.spines[&quot;right&quot;].set_visible(False)
+    return fig_to_uri(fig)
+
+
+def create_growth_delta_chart(scope):
+    trend_df = build_year_summary(scope).copy()
+    delta_df = trend_df.assign(change=trend_df[&quot;total&quot;].diff()).iloc[1:].copy()
+    title_scope = scope_title(scope)
+    colors = [&quot;#0f766e&quot; if value &gt;= 0 else &quot;#b85745&quot; for value in delta_df[&quot;change&quot;]]
+
+    fig, ax = plt.subplots(figsize=(8.8, 5.8))
+    fig.patch.set_facecolor(&quot;#fffaf4&quot;)
+    ax.bar(delta_df[&quot;year_label&quot;], delta_df[&quot;change&quot;], color=colors, width=0.58)
+    ax.axhline(0, color=&quot;#17324d&quot;, linewidth=1.2, alpha=0.7)
+
+    for x_value, y_value in zip(delta_df[&quot;year_label&quot;], delta_df[&quot;change&quot;]):
+        ax.text(
+            x_value,
+            y_value + (max(delta_df[&quot;change&quot;].abs()) * 0.04 if not delta_df.empty else 1),
+            compact_budget(abs(y_value)) if y_value &gt;= 0 else f&quot;-{compact_budget(abs(y_value))}&quot;,
+            ha=&quot;center&quot;,
+            va=&quot;bottom&quot;,
+            fontsize=9,
+            color=&quot;#17324d&quot;,
+        )
+
+    ax.set_title(
+        f&quot;Period-on-Period Budget Change\n{title_scope}&quot;,
+        fontsize=16,
+        fontweight=&quot;bold&quot;,
+        color=&quot;#17324d&quot;,
+        pad=16,
+    )
+    ax.set_xlabel(&quot;&quot;)
+    ax.set_ylabel(&quot;Change from previous fiscal view (Rs. crore)&quot;, color=&quot;#17324d&quot;)
+    ax.yaxis.set_major_formatter(mtick.FuncFormatter(budget_tick_formatter))
+    ax.grid(axis=&quot;y&quot;, linestyle=&quot;--&quot;, alpha=0.2)
+    ax.spines[&quot;top&quot;].set_visible(False)
+    ax.spines[&quot;right&quot;].set_visible(False)
+    return fig_to_uri(fig)
+
+
+def create_stem_plot(scope, year_key, top_n):
+    _, _, total_col, year_label = current_columns(year_key)
+    chart_df, label_column, unit_label = get_scope_frame(scope)
+    chart_df = chart_df[chart_df[total_col] &gt; 0].copy()
+    top_df = chart_df.nlargest(top_n, total_col).reset_index(drop=True)
+    positions = list(range(1, len(top_df) + 1))
+    labels = [shorten_text(value, 22) for value in top_df[label_column]]
+
+    fig, ax = plt.subplots(figsize=(10.4, 6.2))
+    fig.patch.set_facecolor(&quot;#fffaf4&quot;)
+    markerline, stemlines, baseline = ax.stem(positions, top_df[total_col], basefmt=&quot; &quot;)
+    plt.setp(stemlines, color=&quot;#0f4c5c&quot;, linewidth=2.2)
+    plt.setp(markerline, color=&quot;#c04b37&quot;, markersize=9)
+
+    ax.set_title(
+        f&quot;Stem Plot of Top {len(top_df)} {unit_label.title()}\n{year_label}&quot;,
+        fontsize=16,
+        fontweight=&quot;bold&quot;,
+        color=&quot;#17324d&quot;,
+        pad=16,
+    )
+    ax.set_xlabel(unit_label.title(), color=&quot;#17324d&quot;)
+    ax.set_ylabel(&quot;Budget allocation (Rs. crore)&quot;, color=&quot;#17324d&quot;)
+    ax.set_xticks(positions)
+    ax.set_xticklabels(labels, rotation=28, ha=&quot;right&quot;)
+    ax.yaxis.set_major_formatter(mtick.FuncFormatter(budget_tick_formatter))
+    ax.grid(axis=&quot;y&quot;, linestyle=&quot;--&quot;, alpha=0.22)
+    ax.spines[&quot;top&quot;].set_visible(False)
+    ax.spines[&quot;right&quot;].set_visible(False)
+
+    for x_value, y_value in zip(positions, top_df[total_col]):
+        ax.text(x_value, y_value, compact_budget(y_value), ha=&quot;center&quot;, va=&quot;bottom&quot;, fontsize=9, color=&quot;#17324d&quot;)
+
+    return fig_to_uri(fig)
+
+
+def create_lollipop_chart(scope, year_key, top_n):
+    _, _, total_col, year_label = current_columns(year_key)
+    chart_df, label_column, unit_label = get_scope_frame(scope)
+    chart_df = chart_df[chart_df[total_col] &gt; 0].copy()
+    top_df = chart_df.nlargest(top_n, total_col).sort_values(total_col).reset_index(drop=True)
+    labels = [shorten_text(value, 26) for value in top_df[label_column]]
+    positions = list(range(len(top_df)))
+    max_value = float(top_df[total_col].max()) if not top_df.empty else 0
+    label_offset = max_value * 0.02 if max_value else 1
+
+    fig, ax = plt.subplots(figsize=(10.4, 6.2))
+    fig.patch.set_facecolor(&quot;#fffaf4&quot;)
+    ax.hlines(y=positions, xmin=0, xmax=top_df[total_col], color=&quot;#d8e6e2&quot;, linewidth=3.5)
+    ax.scatter(top_df[total_col], positions, s=120, color=&quot;#c77830&quot;, edgecolor=&quot;#17324d&quot;, linewidth=1.1, zorder=3)
+
+    for x_value, y_value in zip(top_df[total_col], positions):
+        ax.text(x_value + label_offset, y_value, compact_budget(x_value), va=&quot;center&quot;, fontsize=9, color=&quot;#17324d&quot;)
+
+    ax.set_title(
+        f&quot;Lollipop Ranking of Top {len(top_df)} {unit_label.title()}\n{year_label}&quot;,
+        fontsize=16,
+        fontweight=&quot;bold&quot;,
+        color=&quot;#17324d&quot;,
+        pad=16,
+    )
+    ax.set_xlabel(&quot;Budget allocation (Rs. crore)&quot;, color=&quot;#17324d&quot;)
+    ax.set_ylabel(unit_label.title(), color=&quot;#17324d&quot;)
+    ax.set_yticks(positions)
+    ax.set_yticklabels(labels)
+    ax.yaxis.grid(False)
+    ax.xaxis.set_major_formatter(mtick.FuncFormatter(budget_tick_formatter))
+    ax.grid(axis=&quot;x&quot;, linestyle=&quot;--&quot;, alpha=0.22)
+    ax.spines[&quot;top&quot;].set_visible(False)
+    ax.spines[&quot;right&quot;].set_visible(False)
+    ax.invert_yaxis()
+    return fig_to_uri(fig)
+
+
+def create_funnel_chart(scope, year_key, top_n):
+    revenue_col, capital_col, total_col, year_label = current_columns(year_key)
+    chart_df, label_column, unit_label = get_scope_frame(scope)
+    chart_df = chart_df[chart_df[total_col] &gt; 0].copy().nlargest(top_n, total_col)
+    chart_df[&quot;label_text&quot;] = chart_df[total_col].map(compact_budget)
+
+    title = (
+        f&quot;Funnel Chart: Top {len(chart_df)} Departments&quot;
+        if scope == ALL_SCOPES
+        else f&quot;Funnel Chart: Top Schemes in {scope}&quot;
+    )
+
+    fig = px.funnel(
+        chart_df,
+        x=total_col,
+        y=label_column,
+        color=label_column,
+        color_discrete_sequence=[&quot;#ffd166&quot;, &quot;#ef476f&quot;, &quot;#118ab2&quot;, &quot;#073b4c&quot;, &quot;#f78c6b&quot;, &quot;#3ec1d3&quot;],
+        custom_data=[revenue_col, capital_col],
+        text=&quot;label_text&quot;,
+    )
+    fig.update_traces(
+        texttemplate=&quot;%{text}&quot;,
+        hovertemplate=(
+            &quot;&lt;b&gt;%{y}&lt;/b&gt;&lt;br&gt;&quot;
+            &quot;Total: Rs. %{x:,.2f} Cr&lt;br&gt;&quot;
+            &quot;Revenue: Rs. %{customdata[0]:,.2f} Cr&lt;br&gt;&quot;
+            &quot;Capital: Rs. %{customdata[1]:,.2f} Cr&lt;extra&gt;&lt;/extra&gt;&quot;
+        )
+    )
+    fig.update_layout(
+        title=f&quot;{title}&lt;br&gt;&lt;sup&gt;{year_label}&lt;/sup&gt;&quot;,
+        title_font={&quot;family&quot;: &quot;Space Grotesk&quot;, &quot;size&quot;: 21},
+        font={&quot;family&quot;: &quot;DM Sans&quot;, &quot;size&quot;: 13},
+        paper_bgcolor=&quot;rgba(0,0,0,0)&quot;,
+        plot_bgcolor=&quot;rgba(0,0,0,0)&quot;,
+        showlegend=False,
+        margin={&quot;l&quot;: 8, &quot;r&quot;: 18, &quot;t&quot;: 70, &quot;b&quot;: 12},
+        height=460,
+        xaxis_title=&quot;Budget allocation (Rs. crore)&quot;,
+        yaxis_title=&quot;&quot;,
+    )
+    return fig
+
+
+def create_plotly_rank_bar(scope, year_key, top_n):
+    revenue_col, capital_col, total_col, year_label = current_columns(year_key)
+    chart_df, label_column, unit_label = get_scope_frame(scope)
+    chart_df = chart_df[chart_df[total_col] &gt; 0].copy().nlargest(top_n, total_col).sort_values(total_col)
+
+    fig = px.bar(
+        chart_df,
+        x=total_col,
+        y=label_column,
+        orientation=&quot;h&quot;,
+        color=total_col,
+        color_continuous_scale=PLOTLY_SCALE,
+        custom_data=[revenue_col, capital_col],
+        text=chart_df[total_col].map(compact_budget),
+    )
+    fig.update_traces(
+        textposition=&quot;outside&quot;,
+        hovertemplate=(
+            &quot;&lt;b&gt;%{y}&lt;/b&gt;&lt;br&gt;&quot;
+            &quot;Total: Rs. %{x:,.2f} Cr&lt;br&gt;&quot;
+            &quot;Revenue: Rs. %{customdata[0]:,.2f} Cr&lt;br&gt;&quot;
+            &quot;Capital: Rs. %{customdata[1]:,.2f} Cr&lt;extra&gt;&lt;/extra&gt;&quot;
+        ),
+    )
+    fig.update_layout(
+        title=f&quot;Ranked Bar Chart: Top {len(chart_df)} {unit_label.title()}&lt;br&gt;&lt;sup&gt;{year_label}&lt;/sup&gt;&quot;,
+        title_font={&quot;family&quot;: &quot;Space Grotesk&quot;, &quot;size&quot;: 21},
+        font={&quot;family&quot;: &quot;DM Sans&quot;, &quot;size&quot;: 13},
+        paper_bgcolor=&quot;rgba(0,0,0,0)&quot;,
+        plot_bgcolor=&quot;rgba(0,0,0,0)&quot;,
+        coloraxis_showscale=False,
+        margin={&quot;l&quot;: 8, &quot;r&quot;: 18, &quot;t&quot;: 70, &quot;b&quot;: 12},
+        height=460,
+        xaxis_title=&quot;Budget allocation (Rs. crore)&quot;,
+        yaxis_title=&quot;&quot;,
+    )
+    return fig
+
+
+def create_scatter_chart(scope, year_key):
+    revenue_col, capital_col, total_col, year_label = current_columns(year_key)
+    chart_df, label_column, unit_label = get_scope_frame(scope)
+    chart_df = chart_df[chart_df[total_col] &gt; 0].copy()
+
+    fig = px.scatter(
+        chart_df,
+        x=revenue_col,
+        y=capital_col,
+        size=total_col,
+        color=total_col,
+        color_continuous_scale=PLOTLY_SCALE,
+        hover_name=label_column,
+        custom_data=[total_col],
+    )
+    fig.update_traces(
+        marker={&quot;opacity&quot;: 0.84, &quot;line&quot;: {&quot;width&quot;: 1, &quot;color&quot;: &quot;rgba(255,255,255,0.72)&quot;}},
+        hovertemplate=(
+            &quot;&lt;b&gt;%{hovertext}&lt;/b&gt;&lt;br&gt;&quot;
+            &quot;Revenue: Rs. %{x:,.2f} Cr&lt;br&gt;&quot;
+            &quot;Capital: Rs. %{y:,.2f} Cr&lt;br&gt;&quot;
+            &quot;Total: Rs. %{customdata[0]:,.2f} Cr&lt;extra&gt;&lt;/extra&gt;&quot;
+        ),
+    )
+
+    if scope == ALL_SCOPES:
+        leader = chart_df.nlargest(1, total_col).iloc[0]
+        fig.add_annotation(
+            x=leader[revenue_col],
+            y=leader[capital_col],
+            text=shorten_text(leader[label_column], 28),
+            showarrow=True,
+            arrowhead=2,
+            arrowcolor=&quot;#b91c1c&quot;,
+            bgcolor=&quot;rgba(255,255,255,0.92)&quot;,
+        )
+
+    fig.update_layout(
+        title=f&quot;Scatter Plot of Revenue vs Capital&lt;br&gt;&lt;sup&gt;{year_label}&lt;/sup&gt;&quot;,
+        title_font={&quot;family&quot;: &quot;Space Grotesk&quot;, &quot;size&quot;: 21},
+        font={&quot;family&quot;: &quot;DM Sans&quot;, &quot;size&quot;: 13},
+        paper_bgcolor=&quot;rgba(0,0,0,0)&quot;,
+        plot_bgcolor=&quot;rgba(0,0,0,0)&quot;,
+        coloraxis_showscale=False,
+        margin={&quot;l&quot;: 8, &quot;r&quot;: 18, &quot;t&quot;: 70, &quot;b&quot;: 12},
+        height=460,
+        xaxis_title=&quot;Revenue allocation (Rs. crore)&quot;,
+        yaxis_title=&quot;Capital allocation (Rs. crore)&quot;,
+    )
+    return fig
+
+
+def create_plotly_trend_chart(scope):
+    trend_df = build_year_summary(scope).copy()
+    metric_labels = {&quot;revenue&quot;: &quot;Revenue&quot;, &quot;capital&quot;: &quot;Capital&quot;, &quot;total&quot;: &quot;Total&quot;}
+    melt_df = trend_df.melt(
+        id_vars=[&quot;year_label&quot;],
+        value_vars=[&quot;revenue&quot;, &quot;capital&quot;, &quot;total&quot;],
+        var_name=&quot;metric&quot;,
+        value_name=&quot;amount&quot;,
+    )
+    melt_df[&quot;metric&quot;] = melt_df[&quot;metric&quot;].map(metric_labels)
+
+    fig = px.line(
+        melt_df,
+        x=&quot;year_label&quot;,
+        y=&quot;amount&quot;,
+        color=&quot;metric&quot;,
+        markers=True,
+        color_discrete_map={
+            &quot;Revenue&quot;: &quot;#0f766e&quot;,
+            &quot;Capital&quot;: &quot;#d7a03d&quot;,
+            &quot;Total&quot;: &quot;#17324d&quot;,
+        },
+    )
+    fig.update_traces(
+        mode=&quot;lines+markers&quot;,
+        line={&quot;width&quot;: 3},
+        marker={&quot;size&quot;: 10},
+        hovertemplate=&quot;&lt;b&gt;%{fullData.name}&lt;/b&gt;&lt;br&gt;%{x}: Rs. %{y:,.2f} Cr&lt;extra&gt;&lt;/extra&gt;&quot;,
+    )
+    fig.update_layout(
+        title=f&quot;Multi-Line Fiscal Trend&lt;br&gt;&lt;sup&gt;{scope_title(scope)}&lt;/sup&gt;&quot;,
+        title_font={&quot;family&quot;: &quot;Space Grotesk&quot;, &quot;size&quot;: 21},
+        font={&quot;family&quot;: &quot;DM Sans&quot;, &quot;size&quot;: 13},
+        paper_bgcolor=&quot;rgba(0,0,0,0)&quot;,
+        plot_bgcolor=&quot;rgba(0,0,0,0)&quot;,
+        margin={&quot;l&quot;: 8, &quot;r&quot;: 18, &quot;t&quot;: 70, &quot;b&quot;: 12},
+        height=460,
+        xaxis_title=&quot;Fiscal view&quot;,
+        yaxis_title=&quot;Budget allocation (Rs. crore)&quot;,
+        legend_title_text=&quot;&quot;,
+    )
+    return fig
+
+
+def create_waterfall_chart(scope):
+    trend_df = build_year_summary(scope).copy()
+    measures = [&quot;absolute&quot;] + [&quot;relative&quot;] * (len(trend_df) - 1)
+    values = [trend_df.iloc[0][&quot;total&quot;]] + trend_df[&quot;total&quot;].diff().iloc[1:].tolist()
+
+    fig = go.Figure(
+        go.Waterfall(
+            measure=measures,
+            x=trend_df[&quot;year_label&quot;],
+            y=values,
+            connector={&quot;line&quot;: {&quot;color&quot;: &quot;rgba(23, 50, 77, 0.35)&quot;}},
+            increasing={&quot;marker&quot;: {&quot;color&quot;: &quot;#0f766e&quot;}},
+            decreasing={&quot;marker&quot;: {&quot;color&quot;: &quot;#b85745&quot;}},
+            totals={&quot;marker&quot;: {&quot;color&quot;: &quot;#17324d&quot;}},
+            text=[compact_budget(abs(value)) for value in values],
+            textposition=&quot;outside&quot;,
+            hovertemplate=&quot;%{x}&lt;br&gt;Change: Rs. %{y:,.2f} Cr&lt;extra&gt;&lt;/extra&gt;&quot;,
+        )
+    )
+    fig.update_layout(
+        title=f&quot;Waterfall Change View&lt;br&gt;&lt;sup&gt;{scope_title(scope)}&lt;/sup&gt;&quot;,
+        title_font={&quot;family&quot;: &quot;Space Grotesk&quot;, &quot;size&quot;: 21},
+        font={&quot;family&quot;: &quot;DM Sans&quot;, &quot;size&quot;: 13},
+        paper_bgcolor=&quot;rgba(0,0,0,0)&quot;,
+        plot_bgcolor=&quot;rgba(0,0,0,0)&quot;,
+        margin={&quot;l&quot;: 8, &quot;r&quot;: 18, &quot;t&quot;: 70, &quot;b&quot;: 12},
+        height=460,
+        xaxis_title=&quot;Fiscal view&quot;,
+        yaxis_title=&quot;Change in allocation (Rs. crore)&quot;,
+        showlegend=False,
+    )
+    return fig
+
+
+def create_share_polar_chart(scope):
+    trend_df = build_year_summary(scope).copy()
+    totals = trend_df[&quot;total&quot;].replace(0, pd.NA)
+    trend_df[&quot;revenue_share&quot;] = trend_df[&quot;revenue&quot;].div(totals).fillna(0.0) * 100
+    trend_df[&quot;capital_share&quot;] = trend_df[&quot;capital&quot;].div(totals).fillna(0.0) * 100
+
+    fig = go.Figure()
+    fig.add_trace(
+        go.Scatterpolar(
+            r=trend_df[&quot;revenue_share&quot;],
+            theta=trend_df[&quot;year_label&quot;],
+            fill=&quot;toself&quot;,
+            name=&quot;Revenue share&quot;,
+            line={&quot;color&quot;: &quot;#0f766e&quot;, &quot;width&quot;: 3},
+        )
+    )
+    fig.add_trace(
+        go.Scatterpolar(
+            r=trend_df[&quot;capital_share&quot;],
+            theta=trend_df[&quot;year_label&quot;],
+            fill=&quot;toself&quot;,
+            name=&quot;Capital share&quot;,
+            line={&quot;color&quot;: &quot;#d7a03d&quot;, &quot;width&quot;: 3},
+        )
+    )
+    fig.update_layout(
+        title=f&quot;Revenue-Capital Polar Balance&lt;br&gt;&lt;sup&gt;{scope_title(scope)}&lt;/sup&gt;&quot;,
+        title_font={&quot;family&quot;: &quot;Space Grotesk&quot;, &quot;size&quot;: 21},
+        font={&quot;family&quot;: &quot;DM Sans&quot;, &quot;size&quot;: 13},
+        paper_bgcolor=&quot;rgba(0,0,0,0)&quot;,
+        polar={
+            &quot;bgcolor&quot;: &quot;rgba(0,0,0,0)&quot;,
+            &quot;radialaxis&quot;: {&quot;visible&quot;: True, &quot;range&quot;: [0, 100], &quot;ticksuffix&quot;: &quot;%&quot;, &quot;gridcolor&quot;: &quot;rgba(23, 50, 77, 0.1)&quot;},
+            &quot;angularaxis&quot;: {&quot;gridcolor&quot;: &quot;rgba(23, 50, 77, 0.08)&quot;},
+        },
+        margin={&quot;l&quot;: 8, &quot;r&quot;: 18, &quot;t&quot;: 70, &quot;b&quot;: 12},
+        height=460,
+        legend={&quot;orientation&quot;: &quot;h&quot;, &quot;x&quot;: 0.5, &quot;xanchor&quot;: &quot;center&quot;, &quot;y&quot;: 1.08},
+    )
+    return fig
+
+
+def create_spotlight_trend_chart(scope):
+    trend_df = build_year_summary(scope)
+
+    fig = go.Figure()
+    fig.add_trace(
+        go.Scatter(
+            x=trend_df[&quot;year_label&quot;],
+            y=trend_df[&quot;total&quot;],
+            mode=&quot;lines+markers&quot;,
+            line={&quot;color&quot;: &quot;#17324d&quot;, &quot;width&quot;: 3},
+            marker={&quot;size&quot;: 9, &quot;color&quot;: &quot;#d9a441&quot;},
+            fill=&quot;tozeroy&quot;,
+            fillcolor=&quot;rgba(23, 50, 77, 0.12)&quot;,
+            hovertemplate=&quot;%{x}&lt;br&gt;Total: Rs. %{y:,.2f} Cr&lt;extra&gt;&lt;/extra&gt;&quot;,
+        )
+    )
+    fig.update_layout(
+        paper_bgcolor=&quot;rgba(0,0,0,0)&quot;,
+        plot_bgcolor=&quot;rgba(0,0,0,0)&quot;,
+        margin={&quot;l&quot;: 8, &quot;r&quot;: 8, &quot;t&quot;: 8, &quot;b&quot;: 12},
+        height=250,
+        showlegend=False,
+        xaxis_title=&quot;&quot;,
+        yaxis_title=&quot;&quot;,
+        font={&quot;family&quot;: &quot;DM Sans&quot;, &quot;size&quot;: 12, &quot;color&quot;: &quot;#17324d&quot;},
+    )
+    fig.update_yaxes(showgrid=True, gridcolor=&quot;rgba(23, 50, 77, 0.08)&quot;, zeroline=False)
+    fig.update_xaxes(showgrid=False)
+    return fig
+
+
+def create_spotlight_mix_chart(scope, year_key):
+    revenue_col, capital_col, total_col, _ = current_columns(year_key)
+    selected = resolve_scope_totals(scope)
+    values = [selected[revenue_col], selected[capital_col]]
+
+    if sum(values) == 0:
+        values = [1, 0]
+
+    fig = go.Figure(
+        data=[
+            go.Pie(
+                labels=[&quot;Revenue&quot;, &quot;Capital&quot;],
+                values=values,
+                hole=0.66,
+                sort=False,
+                marker={&quot;colors&quot;: [&quot;#1f7a72&quot;, &quot;#d9a441&quot;]},
+                textinfo=&quot;percent&quot;,
+                hovertemplate=&quot;%{label}: Rs. %{value:,.2f} Cr&lt;extra&gt;&lt;/extra&gt;&quot;,
+            )
+        ]
+    )
+    fig.update_layout(
+        paper_bgcolor=&quot;rgba(0,0,0,0)&quot;,
+        plot_bgcolor=&quot;rgba(0,0,0,0)&quot;,
+        margin={&quot;l&quot;: 8, &quot;r&quot;: 8, &quot;t&quot;: 8, &quot;b&quot;: 8},
+        height=250,
+        showlegend=True,
+        legend={
+            &quot;orientation&quot;: &quot;h&quot;,
+            &quot;x&quot;: 0.5,
+            &quot;y&quot;: -0.08,
+            &quot;xanchor&quot;: &quot;center&quot;,
+            &quot;font&quot;: {&quot;family&quot;: &quot;DM Sans&quot;, &quot;size&quot;: 11},
+        },
+        annotations=[
+            {
+                &quot;text&quot;: compact_budget(selected[total_col]),
+                &quot;showarrow&quot;: False,
+                &quot;font&quot;: {&quot;family&quot;: &quot;Space Grotesk&quot;, &quot;size&quot;: 18, &quot;color&quot;: &quot;#17324d&quot;},
+            }
+        ],
+        font={&quot;family&quot;: &quot;DM Sans&quot;, &quot;size&quot;: 12, &quot;color&quot;: &quot;#17324d&quot;},
+    )
+    return fig
+
+
+def create_spotlight_rank_chart(scope, year_key, top_n):
+    _, _, total_col, _ = current_columns(year_key)
+    chart_df, label_column, _ = get_scope_frame(scope)
+    top_df = chart_df[chart_df[total_col] &gt; 0].copy().nlargest(top_n, total_col).sort_values(total_col)
+    labels = [shorten_text(value, 28) for value in top_df[label_column]]
+
+    fig = go.Figure(
+        data=[
+            go.Bar(
+                x=top_df[total_col],
+                y=labels,
+                orientation=&quot;h&quot;,
+                marker={
+                    &quot;color&quot;: [&quot;#d9a441&quot;, &quot;#cf7f39&quot;, &quot;#2a6f6a&quot;, &quot;#5b7fa3&quot;, &quot;#17324d&quot;][: len(top_df)],
+                    &quot;line&quot;: {&quot;color&quot;: &quot;rgba(255,255,255,0.9)&quot;, &quot;width&quot;: 1},
+                },
+                text=[compact_budget(value) for value in top_df[total_col]],
+                textposition=&quot;outside&quot;,
+                hovertemplate=&quot;%{y}&lt;br&gt;Total: Rs. %{x:,.2f} Cr&lt;extra&gt;&lt;/extra&gt;&quot;,
+            )
+        ]
+    )
+    fig.update_layout(
+        paper_bgcolor=&quot;rgba(0,0,0,0)&quot;,
+        plot_bgcolor=&quot;rgba(0,0,0,0)&quot;,
+        margin={&quot;l&quot;: 8, &quot;r&quot;: 24, &quot;t&quot;: 8, &quot;b&quot;: 12},
+        height=250,
+        showlegend=False,
+        xaxis_title=&quot;&quot;,
+        yaxis_title=&quot;&quot;,
+        font={&quot;family&quot;: &quot;DM Sans&quot;, &quot;size&quot;: 12, &quot;color&quot;: &quot;#17324d&quot;},
+    )
+    fig.update_xaxes(showgrid=True, gridcolor=&quot;rgba(23, 50, 77, 0.08)&quot;, zeroline=False)
+    fig.update_yaxes(showgrid=False, automargin=True)
+    return fig
+
+
+def create_treemap_chart(scope, year_key, top_n):
+    revenue_col, capital_col, total_col, year_label = current_columns(year_key)
+
+    if scope == ALL_SCOPES:
+        top_scopes = DEPARTMENT_SUMMARY.nlargest(top_n, total_col)[&quot;ministry_department&quot;]
+        chart_df = BUDGET_DF[BUDGET_DF[&quot;ministry_department&quot;].isin(top_scopes)].copy()
+        chart_df = chart_df[chart_df[total_col] &gt; 0].copy()
+        chart_df[&quot;portfolio&quot;] = year_label
+        path = [&quot;portfolio&quot;, &quot;ministry_department&quot;, &quot;scheme&quot;]
+        title = f&quot;Treemap of Top {top_n} Portfolio Scopes&quot;
+    else:
+        chart_df = BUDGET_DF[BUDGET_DF[&quot;ministry_department&quot;].eq(scope)].copy()
+        chart_df = chart_df[chart_df[total_col] &gt; 0].copy()
+        chart_df[&quot;portfolio&quot;] = scope
+        path = [&quot;portfolio&quot;, &quot;scheme&quot;]
+        title = f&quot;Treemap of Scheme Structure in {scope}&quot;
+
+    fig = px.treemap(
+        chart_df,
+        path=path,
+        values=total_col,
+        color=total_col,
+        color_continuous_scale=PLOTLY_SCALE,
+        custom_data=[revenue_col, capital_col],
+    )
+    fig.update_traces(
+        root_color=&quot;rgba(0,0,0,0)&quot;,
+        hovertemplate=(
+            &quot;&lt;b&gt;%{label}&lt;/b&gt;&lt;br&gt;&quot;
+            &quot;Total: Rs. %{value:,.2f} Cr&lt;br&gt;&quot;
+            &quot;Revenue: Rs. %{customdata[0]:,.2f} Cr&lt;br&gt;&quot;
+            &quot;Capital: Rs. %{customdata[1]:,.2f} Cr&lt;extra&gt;&lt;/extra&gt;&quot;
+        ),
+    )
+    fig.update_layout(
+        title=f&quot;{title}&lt;br&gt;&lt;sup&gt;{year_label}&lt;/sup&gt;&quot;,
+        title_font={&quot;family&quot;: &quot;Space Grotesk&quot;, &quot;size&quot;: 21},
+        font={&quot;family&quot;: &quot;DM Sans&quot;, &quot;size&quot;: 13},
+        paper_bgcolor=&quot;rgba(0,0,0,0)&quot;,
+        margin={&quot;l&quot;: 0, &quot;r&quot;: 0, &quot;t&quot;: 70, &quot;b&quot;: 0},
+        coloraxis_showscale=False,
+        height=460,
+    )
+    return fig
+
+
+def create_sunburst_chart(scope, year_key, top_n):
+    revenue_col, capital_col, total_col, year_label = current_columns(year_key)
+
+    if scope == ALL_SCOPES:
+        top_scopes = DEPARTMENT_SUMMARY.nlargest(top_n, total_col)[&quot;ministry_department&quot;]
+        chart_df = BUDGET_DF[BUDGET_DF[&quot;ministry_department&quot;].isin(top_scopes)].copy()
+        chart_df = chart_df[chart_df[total_col] &gt; 0].copy()
+        path = [&quot;ministry_department&quot;, &quot;scheme&quot;]
+        title = f&quot;Sunburst of Top {top_n} Portfolio Scopes&quot;
+    else:
+        chart_df = BUDGET_DF[BUDGET_DF[&quot;ministry_department&quot;].eq(scope)].copy()
+        chart_df = chart_df[chart_df[total_col] &gt; 0].copy()
+        chart_df[&quot;portfolio&quot;] = scope
+        path = [&quot;portfolio&quot;, &quot;scheme&quot;]
+        title = f&quot;Sunburst of Scheme Structure in {scope}&quot;
+
+    fig = px.sunburst(
+        chart_df,
+        path=path,
+        values=total_col,
+        color=total_col,
+        color_continuous_scale=PLOTLY_SCALE,
+        custom_data=[revenue_col, capital_col],
+    )
+    fig.update_traces(
+        insidetextorientation=&quot;radial&quot;,
+        hovertemplate=(
+            &quot;&lt;b&gt;%{label}&lt;/b&gt;&lt;br&gt;&quot;
+            &quot;Total: Rs. %{value:,.2f} Cr&lt;br&gt;&quot;
+            &quot;Revenue: Rs. %{customdata[0]:,.2f} Cr&lt;br&gt;&quot;
+            &quot;Capital: Rs. %{customdata[1]:,.2f} Cr&lt;extra&gt;&lt;/extra&gt;&quot;
+        ),
+    )
+    fig.update_layout(
+        title=f&quot;{title}&lt;br&gt;&lt;sup&gt;{year_label}&lt;/sup&gt;&quot;,
+        title_font={&quot;family&quot;: &quot;Space Grotesk&quot;, &quot;size&quot;: 21},
+        font={&quot;family&quot;: &quot;DM Sans&quot;, &quot;size&quot;: 13},
+        paper_bgcolor=&quot;rgba(0,0,0,0)&quot;,
+        margin={&quot;l&quot;: 0, &quot;r&quot;: 0, &quot;t&quot;: 70, &quot;b&quot;: 0},
+        coloraxis_showscale=False,
+        height=460,
+    )
+    return fig
+
+
+def create_boxplot(scope):
+    melt_df, _, unit_label = build_distribution_frame(scope)
+
+    fig, ax = plt.subplots(figsize=(9.3, 6.1))
+    fig.patch.set_facecolor(&quot;#fffaf4&quot;)
+    sns.boxplot(
+        data=melt_df,
+        x=&quot;year_label&quot;,
+        y=&quot;budget_total&quot;,
+        hue=&quot;year_label&quot;,
+        dodge=False,
+        palette=[&quot;#8ecae6&quot;, &quot;#219ebc&quot;, &quot;#ffb703&quot;, &quot;#fb8500&quot;],
+        ax=ax,
+    )
+    if ax.get_legend():
+        ax.get_legend().remove()
+
+    sample_df = melt_df.sample(min(120, len(melt_df)), random_state=42)
+    sns.stripplot(
+        data=sample_df,
+        x=&quot;year_label&quot;,
+        y=&quot;budget_total&quot;,
+        color=&quot;#17324d&quot;,
+        alpha=0.24,
+        jitter=0.2,
+        ax=ax,
+    )
+
+    ax.set_title(
+        f&quot;Seaborn Boxplot of Allocation Spread\nAcross Fiscal Views for {unit_label.title()}&quot;,
+        fontsize=16,
+        fontweight=&quot;bold&quot;,
+        color=&quot;#17324d&quot;,
+        pad=16,
+    )
+    ax.set_xlabel(&quot;&quot;)
+    ax.set_ylabel(&quot;Budget allocation (Rs. crore)&quot;, color=&quot;#17324d&quot;)
+    ax.yaxis.set_major_formatter(mtick.FuncFormatter(budget_tick_formatter))
+    ax.grid(axis=&quot;y&quot;, linestyle=&quot;--&quot;, alpha=0.2)
+    ax.spines[&quot;top&quot;].set_visible(False)
+    ax.spines[&quot;right&quot;].set_visible(False)
+    return fig_to_uri(fig)
+
+
+def create_violinplot(scope):
+    melt_df, _, unit_label = build_distribution_frame(scope)
+    melt_df = melt_df[melt_df[&quot;budget_total&quot;] &gt; 0].copy()
+
+    fig, ax = plt.subplots(figsize=(9.3, 6.1))
+    fig.patch.set_facecolor(&quot;#fffaf4&quot;)
+    sns.violinplot(
+        data=melt_df,
+        x=&quot;year_label&quot;,
+        y=&quot;budget_total&quot;,
+        hue=&quot;year_label&quot;,
+        dodge=False,
+        palette=[&quot;#8ecae6&quot;, &quot;#219ebc&quot;, &quot;#ffb703&quot;, &quot;#fb8500&quot;],
+        inner=&quot;quartile&quot;,
+        ax=ax,
+    )
+    if ax.get_legend():
+        ax.get_legend().remove()
+
+    ax.set_title(
+        f&quot;Violin Plot of Fiscal Distribution\nAcross {unit_label.title()}&quot;,
+        fontsize=16,
+        fontweight=&quot;bold&quot;,
+        color=&quot;#17324d&quot;,
+        pad=16,
+    )
+    ax.set_xlabel(&quot;&quot;)
+    ax.set_ylabel(&quot;Budget allocation (Rs. crore)&quot;, color=&quot;#17324d&quot;)
+    ax.yaxis.set_major_formatter(mtick.FuncFormatter(budget_tick_formatter))
+    ax.grid(axis=&quot;y&quot;, linestyle=&quot;--&quot;, alpha=0.2)
+    ax.spines[&quot;top&quot;].set_visible(False)
+    ax.spines[&quot;right&quot;].set_visible(False)
+    return fig_to_uri(fig)
+
+
+def create_stripplot(scope):
+    melt_df, _, unit_label = build_distribution_frame(scope)
+    melt_df = melt_df[melt_df[&quot;budget_total&quot;] &gt; 0].copy()
+    if len(melt_df) &gt; 320:
+        melt_df = melt_df.sample(320, random_state=42)
+
+    fig, ax = plt.subplots(figsize=(9.3, 6.1))
+    fig.patch.set_facecolor(&quot;#fffaf4&quot;)
+    sns.stripplot(
+        data=melt_df,
+        x=&quot;year_label&quot;,
+        y=&quot;budget_total&quot;,
+        hue=&quot;year_label&quot;,
+        dodge=False,
+        jitter=0.24,
+        alpha=0.58,
+        size=5.5,
+        palette=[&quot;#8ecae6&quot;, &quot;#219ebc&quot;, &quot;#ffb703&quot;, &quot;#fb8500&quot;],
+        ax=ax,
+    )
+    if ax.get_legend():
+        ax.get_legend().remove()
+
+    ax.set_title(
+        f&quot;Strip Plot of Allocation Distribution\nAcross Fiscal Views for {unit_label.title()}&quot;,
+        fontsize=16,
+        fontweight=&quot;bold&quot;,
+        color=&quot;#17324d&quot;,
+        pad=16,
+    )
+    ax.set_xlabel(&quot;&quot;)
+    ax.set_ylabel(&quot;Budget allocation (Rs. crore)&quot;, color=&quot;#17324d&quot;)
+    ax.yaxis.set_major_formatter(mtick.FuncFormatter(budget_tick_formatter))
+    ax.grid(axis=&quot;y&quot;, linestyle=&quot;--&quot;, alpha=0.2)
+    ax.spines[&quot;top&quot;].set_visible(False)
+    ax.spines[&quot;right&quot;].set_visible(False)
+    return fig_to_uri(fig)
+
+
+def create_pointplot(scope):
+    melt_df, _, unit_label = build_distribution_frame(scope)
+    melt_df = melt_df[melt_df[&quot;budget_total&quot;] &gt; 0].copy()
+
+    fig, ax = plt.subplots(figsize=(9.3, 6.1))
+    fig.patch.set_facecolor(&quot;#fffaf4&quot;)
+    sns.pointplot(
+        data=melt_df,
+        x=&quot;year_label&quot;,
+        y=&quot;budget_total&quot;,
+        estimator=&quot;median&quot;,
+        errorbar=None,
+        color=&quot;#17324d&quot;,
+        markers=&quot;o&quot;,
+        linestyles=&quot;-&quot;,
+        ax=ax,
+    )
+
+    ax.set_title(
+        f&quot;Point Plot of Median Allocation\nAcross Fiscal Views for {unit_label.title()}&quot;,
+        fontsize=16,
+        fontweight=&quot;bold&quot;,
+        color=&quot;#17324d&quot;,
+        pad=16,
+    )
+    ax.set_xlabel(&quot;&quot;)
+    ax.set_ylabel(&quot;Median allocation (Rs. crore)&quot;, color=&quot;#17324d&quot;)
+    ax.yaxis.set_major_formatter(mtick.FuncFormatter(budget_tick_formatter))
+    ax.grid(axis=&quot;y&quot;, linestyle=&quot;--&quot;, alpha=0.2)
+    ax.spines[&quot;top&quot;].set_visible(False)
+    ax.spines[&quot;right&quot;].set_visible(False)
+    return fig_to_uri(fig)
+
+
+def create_swarmplot(scope, year_key):
+    _, _, total_col, year_label = current_columns(year_key)
+    chart_df, _, unit_label = get_scope_frame(scope)
+    chart_df = chart_df[chart_df[total_col] &gt; 0].copy()
+    if len(chart_df) &gt; 180:
+        chart_df = chart_df.sample(180, random_state=42)
+
+    fig, ax = plt.subplots(figsize=(9.3, 6.1))
+    fig.patch.set_facecolor(&quot;#fffaf4&quot;)
+    sns.swarmplot(data=chart_df, x=total_col, color=&quot;#2a6f6a&quot;, size=5.4, alpha=0.8, ax=ax)
+
+    ax.set_title(
+        f&quot;Swarm Plot of Allocations\n{year_label} for {unit_label.title()}&quot;,
+        fontsize=16,
+        fontweight=&quot;bold&quot;,
+        color=&quot;#17324d&quot;,
+        pad=16,
+    )
+    ax.set_xlabel(&quot;Budget allocation (Rs. crore)&quot;, color=&quot;#17324d&quot;)
+    ax.set_ylabel(&quot;&quot;)
+    ax.xaxis.set_major_formatter(mtick.FuncFormatter(budget_tick_formatter))
+    ax.grid(axis=&quot;x&quot;, linestyle=&quot;--&quot;, alpha=0.2)
+    ax.spines[&quot;top&quot;].set_visible(False)
+    ax.spines[&quot;right&quot;].set_visible(False)
+    ax.spines[&quot;left&quot;].set_visible(False)
+    return fig_to_uri(fig)
+
+
+def create_ecdf_plot(scope):
+    melt_df, _, unit_label = build_distribution_frame(scope)
+    melt_df = melt_df[melt_df[&quot;budget_total&quot;] &gt; 0].copy()
+
+    fig, ax = plt.subplots(figsize=(9.3, 6.1))
+    fig.patch.set_facecolor(&quot;#fffaf4&quot;)
+    sns.ecdfplot(
+        data=melt_df,
+        x=&quot;budget_total&quot;,
+        hue=&quot;year_label&quot;,
+        palette=[&quot;#8ecae6&quot;, &quot;#219ebc&quot;, &quot;#ffb703&quot;, &quot;#fb8500&quot;],
+        linewidth=2.4,
+        ax=ax,
+    )
+
+    ax.set_title(
+        f&quot;ECDF Curve of Allocation Distribution\nAcross Fiscal Views for {unit_label.title()}&quot;,
+        fontsize=16,
+        fontweight=&quot;bold&quot;,
+        color=&quot;#17324d&quot;,
+        pad=16,
+    )
+    ax.set_xlabel(&quot;Budget allocation (Rs. crore)&quot;, color=&quot;#17324d&quot;)
+    ax.set_ylabel(&quot;Cumulative share of observations&quot;, color=&quot;#17324d&quot;)
+    ax.xaxis.set_major_formatter(mtick.FuncFormatter(budget_tick_formatter))
+    ax.grid(axis=&quot;both&quot;, linestyle=&quot;--&quot;, alpha=0.18)
+    ax.spines[&quot;top&quot;].set_visible(False)
+    ax.spines[&quot;right&quot;].set_visible(False)
+    return fig_to_uri(fig)
+
+
+def create_histplot(scope, year_key):
+    _, _, total_col, year_label = current_columns(year_key)
+    chart_df, _, unit_label = get_scope_frame(scope)
+    chart_df = chart_df[chart_df[total_col] &gt; 0].copy()
+
+    fig, ax = plt.subplots(figsize=(9.3, 6.1))
+    fig.patch.set_facecolor(&quot;#fffaf4&quot;)
+    sns.histplot(chart_df[total_col], bins=min(18, max(8, len(chart_df))), kde=True, color=&quot;#0f766e&quot;, ax=ax)
+
+    mean_value = chart_df[total_col].mean()
+    ax.axvline(mean_value, color=&quot;#b91c1c&quot;, linestyle=&quot;--&quot;, linewidth=2, label=f&quot;Mean: {compact_budget(mean_value)}&quot;)
+    ax.legend(frameon=False, loc=&quot;upper right&quot;)
+
+    if scope == ALL_SCOPES:
+        ax.set_xscale(&quot;log&quot;)
+
+    ax.set_title(
+        f&quot;Distribution of Allocations\n{year_label} for {unit_label.title()}&quot;,
+        fontsize=16,
+        fontweight=&quot;bold&quot;,
+        color=&quot;#17324d&quot;,
+        pad=16,
+    )
+    ax.set_xlabel(&quot;Budget allocation (Rs. crore)&quot;, color=&quot;#17324d&quot;)
+    ax.set_ylabel(f&quot;Number of {unit_label}&quot;, color=&quot;#17324d&quot;)
+    ax.grid(axis=&quot;y&quot;, linestyle=&quot;--&quot;, alpha=0.2)
+    ax.spines[&quot;top&quot;].set_visible(False)
+    ax.spines[&quot;right&quot;].set_visible(False)
+    return fig_to_uri(fig)
+
+
+def create_heatmap(scope, top_n):
+    matrix_df, unit_label = build_period_matrix(scope, top_n)
+
+    fig, ax = plt.subplots(figsize=(9.3, 6.1))
+    fig.patch.set_facecolor(&quot;#fffaf4&quot;)
+    sns.heatmap(matrix_df, annot=True, fmt=&quot;.0f&quot;, cmap=&quot;YlGnBu&quot;, linewidths=0.4, ax=ax, cbar=False)
+    ax.set_title(
+        f&quot;Heatmap of Top {len(matrix_df)} {unit_label.title()}\nAcross Fiscal Views&quot;,
+        fontsize=16,
+        fontweight=&quot;bold&quot;,
+        color=&quot;#17324d&quot;,
+        pad=16,
+    )
+    ax.set_xlabel(&quot;&quot;)
+    ax.set_ylabel(&quot;&quot;)
+    return fig_to_uri(fig)
+
+
+def insight_panel(title, lines):
+    return html.Div(
+        className=&quot;insight-panel&quot;,
+        children=[
+            html.P(&quot;Quick read&quot;, className=&quot;insight-kicker&quot;),
+            html.H4(title, className=&quot;insight-title&quot;),
+            html.Ul([html.Li(line) for line in lines], className=&quot;insight-list&quot;),
+        ],
+    )
+
+
+def matplotlib_insights(view, scope, year_key, top_n):
+    revenue_col, capital_col, total_col, year_label = current_columns(year_key)
+    selected = resolve_scope_totals(scope)
+
+    if view == &quot;pie&quot;:
+        total_value = selected[total_col]
+        revenue_share = selected[revenue_col] / total_value if total_value else 0
+        capital_share = selected[capital_col] / total_value if total_value else 0
+        scope_name = &quot;the full dataset&quot; if scope == ALL_SCOPES else scope
+        lines = [
+            f&quot;{scope_name} allocates {revenue_share:.1%} to revenue and {capital_share:.1%} to capital in {year_label}.&quot;,
+            f&quot;Total allocation in this scope is {format_budget(total_value)}.&quot;,
+            &quot;This view is useful for presentation slides because the split is easy to read at a glance.&quot;,
+            &quot;Use the fiscal filter to compare how the mix shifts from actuals to revised and budget estimates.&quot;,
+        ]
+        return insight_panel(&quot;Allocation Mix&quot;, lines)
+
+    if view == &quot;line&quot;:
+        trend_df = build_year_summary(scope)
+        change = trend_df.iloc[-1][&quot;total&quot;] - trend_df.iloc[0][&quot;total&quot;]
+        lines = [
+            f&quot;The selected scope moves from {format_budget(trend_df.iloc[0][&#x27;total&#x27;])} to {format_budget(trend_df.iloc[-1][&#x27;total&#x27;])} across the displayed fiscal timeline.&quot;,
+            f&quot;The absolute change across the timeline is {format_budget(change)}.&quot;,
+            &quot;This line view is the cleanest way to show direction and momentum across years.&quot;,
+            &quot;Use it when you want a clear narrative arc instead of a dense tabular comparison.&quot;,
+        ]
+        return insight_panel(&quot;Trend Line Notes&quot;, lines)
+
+    if view == &quot;area&quot;:
+        trend_df = build_year_summary(scope)
+        latest = trend_df.iloc[-1]
+        lines = [
+            f&quot;The latest fiscal view combines {format_budget(latest[&#x27;revenue&#x27;])} in revenue with {format_budget(latest[&#x27;capital&#x27;])} in capital allocation.&quot;,
+            &quot;The filled area emphasizes both growth in scale and shifts in composition across the four fiscal views.&quot;,
+            &quot;This is stronger than a simple line when you want to show cumulative weight as well as movement.&quot;,
+            &quot;Use it when the audience needs to see how the envelope builds from revenue and capital together.&quot;,
+        ]
+        return insight_panel(&quot;Area Chart Notes&quot;, lines)
+
+    if view == &quot;stacked&quot;:
+        total_value = selected[total_col]
+        revenue_share = selected[revenue_col] / total_value if total_value else 0
+        capital_share = selected[capital_col] / total_value if total_value else 0
+        lines = [
+            f&quot;In {year_label}, the selected scope splits into {revenue_share:.1%} revenue and {capital_share:.1%} capital.&quot;,
+            &quot;Stacked bars show how the spending mix evolves even when the total envelope changes.&quot;,
+            &quot;This is useful when composition matters just as much as scale.&quot;,
+            &quot;It is particularly effective for comparing fiscal style across the four budget views.&quot;,
+        ]
+        return insight_panel(&quot;Composition Across Years&quot;, lines)
+
+    if view == &quot;sharebar&quot;:
+        trend_df = build_year_summary(scope)
+        latest = trend_df.iloc[-1]
+        latest_total = latest[&quot;total&quot;] or 0
+        latest_revenue_share = latest[&quot;revenue&quot;] / latest_total if latest_total else 0
+        latest_capital_share = latest[&quot;capital&quot;] / latest_total if latest_total else 0
+        lines = [
+            f&quot;In the latest view, revenue stands at {latest_revenue_share:.1%} and capital at {latest_capital_share:.1%}.&quot;,
+            &quot;The 100% stacked bars focus on spending style rather than raw amount.&quot;,
+            &quot;This makes it easier to compare fiscal composition across years even when total allocation changes sharply.&quot;,
+            &quot;Use it when you want to explain mix stability or mix shift in one glance.&quot;,
+        ]
+        return insight_panel(&quot;Share Comparison&quot;, lines)
+
+    if view == &quot;delta&quot;:
+        trend_df = build_year_summary(scope).copy()
+        delta_df = trend_df.assign(change=trend_df[&quot;total&quot;].diff()).iloc[1:]
+        strongest = delta_df.loc[delta_df[&quot;change&quot;].abs().idxmax()]
+        lines = [
+            f&quot;The biggest movement occurs at {strongest[&#x27;year_label&#x27;]} with a shift of {format_budget(abs(strongest[&#x27;change&#x27;]))}.&quot;,
+            &quot;Positive bars show expansion from the previous fiscal view, while negative bars show pullback.&quot;,
+            &quot;This chart is useful when the question is about change between periods, not just the final level.&quot;,
+            &quot;Use it to explain momentum in viva or presentation settings.&quot;,
+        ]
+        return insight_panel(&quot;Period Change Notes&quot;, lines)
+
+    if view == &quot;lollipop&quot;:
+        chart_df, label_column, unit_label = get_scope_frame(scope)
+        chart_df = chart_df[chart_df[total_col] &gt; 0].copy()
+        top_df = chart_df.nlargest(top_n, total_col)
+        leader = top_df.iloc[0]
+        concentration = top_df[total_col].sum() / chart_df[total_col].sum() if not chart_df.empty else 0
+        lines = [
+            f&quot;{shorten_text(leader[label_column], 42)} anchors the ranking at {format_budget(leader[total_col])}.&quot;,
+            f&quot;The displayed lollipop marks cover {concentration:.1%} of the selected scope.&quot;,
+            &quot;This format reads like a premium leaderboard because it keeps the page light while preserving rank and scale.&quot;,
+            &quot;Use it when you want a cleaner alternative to dense bars or tables.&quot;,
+        ]
+        return insight_panel(&quot;Lollipop Ranking&quot;, lines)
+
+    chart_df, label_column, unit_label = get_scope_frame(scope)
+    chart_df = chart_df[chart_df[total_col] &gt; 0].copy()
+    top_df = chart_df.nlargest(top_n, total_col)
+    leader = top_df.iloc[0]
+    concentration = top_df[total_col].sum() / chart_df[total_col].sum() if not chart_df.empty else 0
+    lines = [
+        f&quot;{shorten_text(leader[label_column], 42)} is the largest entry in this stem plot at {format_budget(leader[total_col])}.&quot;,
+        f&quot;The top {len(top_df)} {unit_label} shown here account for {concentration:.1%} of the selected scope.&quot;,
+        &quot;Stem plots are helpful when you want to compare ranking and distance between values at the same time.&quot;,
+        &quot;Switching scope moves this view from department-level analysis to scheme-level drilldown.&quot;,
+    ]
+    return insight_panel(&quot;Stem Plot Notes&quot;, lines)
+
+
+def plotly_insights(view, scope, year_key, top_n):
+    revenue_col, capital_col, total_col, year_label = current_columns(year_key)
+    chart_df, label_column, unit_label = get_scope_frame(scope)
+    chart_df = chart_df[chart_df[total_col] &gt; 0].copy()
+
+    if view == &quot;funnel&quot;:
+        top_df = chart_df.nlargest(top_n, total_col)
+        leader = top_df.iloc[0]
+        concentration = top_df[total_col].sum() / chart_df[total_col].sum() if not chart_df.empty else 0
+        lines = [
+            f&quot;{shorten_text(leader[label_column], 42)} leads the funnel for {year_label} with {format_budget(leader[total_col])}.&quot;,
+            f&quot;The displayed rows represent {concentration:.1%} of the selected scope.&quot;,
+            &quot;Funnel charts make it easy to show how quickly allocations concentrate in a few major heads.&quot;,
+            f&quot;When scope is set to all, you compare departments; when narrowed, you compare schemes inside one department.&quot;,
+        ]
+        return insight_panel(&quot;Funnel Highlights&quot;, lines)
+
+    if view == &quot;bar&quot;:
+        top_df = chart_df.nlargest(top_n, total_col)
+        leader = top_df.iloc[0]
+        concentration = top_df[total_col].sum() / chart_df[total_col].sum() if not chart_df.empty else 0
+        lines = [
+            f&quot;{shorten_text(leader[label_column], 42)} stands at the top of the ranked comparison for {year_label}.&quot;,
+            f&quot;The displayed bars represent {concentration:.1%} of the selected scope.&quot;,
+            &quot;This is the most readable view for direct ranking and magnitude comparison.&quot;,
+            &quot;Use it when you want quick comparison without sacrificing interactivity.&quot;,
+        ]
+        return insight_panel(&quot;Ranking Highlights&quot;, lines)
+
+    if view == &quot;treemap&quot;:
+        lines = [
+            f&quot;The treemap turns {unit_label} into an area-based structure, so larger blocks indicate heavier allocation weight.&quot;,
+            &quot;It is particularly useful for spotting concentration without reading a full table.&quot;,
+            &quot;Color and area both follow allocation magnitude, which makes dominant pockets stand out quickly.&quot;,
+            &quot;Use this when you want structural context rather than only rank order.&quot;,
+        ]
+        return insight_panel(&quot;Treemap Reading Guide&quot;, lines)
+
+    if view == &quot;sunburst&quot;:
+        lines = [
+            f&quot;The sunburst shows how the selected fiscal view expands from larger {unit_label} into inner and outer structural layers.&quot;,
+            &quot;It is useful when you want hierarchy and proportionality in one chart.&quot;,
+            &quot;Compared with a treemap, this view feels more presentation-led and easier to narrate in circular form.&quot;,
+            &quot;Use it when you want to explain both dominance and hierarchy at the same time.&quot;,
+        ]
+        return insight_panel(&quot;Sunburst Reading Guide&quot;, lines)
+
+    if view == &quot;trend&quot;:
+        trend_df = build_year_summary(scope)
+        lines = [
+            f&quot;Total allocation peaks at {format_budget(trend_df[&#x27;total&#x27;].max())} across the displayed fiscal views.&quot;,
+            &quot;The three lines separate total, revenue, and capital so you can compare direction without changing charts.&quot;,
+            &quot;This is the cleanest interactive view for explaining budget momentum across the full timeline.&quot;,
+            &quot;Use it when you want hoverable detail but a simpler narrative than scatter or treemap.&quot;,
+        ]
+        return insight_panel(&quot;Trend Highlights&quot;, lines)
+
+    if view == &quot;waterfall&quot;:
+        trend_df = build_year_summary(scope)
+        delta_df = trend_df.assign(change=trend_df[&quot;total&quot;].diff()).iloc[1:]
+        lines = [
+            f&quot;The waterfall starts at {format_budget(trend_df.iloc[0][&#x27;total&#x27;])} and steps through each fiscal transition.&quot;,
+            f&quot;The strongest period shift is {format_budget(abs(delta_df[&#x27;change&#x27;].abs().max()))} across the displayed sequence.&quot;,
+            &quot;This is the clearest interactive chart for showing how the envelope changes one step at a time.&quot;,
+            &quot;Use it when you want to narrate progression rather than just compare endpoints.&quot;,
+        ]
+        return insight_panel(&quot;Waterfall Highlights&quot;, lines)
+
+    if view == &quot;polar&quot;:
+        trend_df = build_year_summary(scope)
+        latest = trend_df.iloc[-1]
+        latest_total = latest[&quot;total&quot;] or 0
+        lines = [
+            f&quot;The polar shape compares revenue and capital share across all fiscal views for {scope_title(scope)}.&quot;,
+            f&quot;In the latest lens, revenue contributes {(latest[&#x27;revenue&#x27;] / latest_total if latest_total else 0):.1%} of the total envelope.&quot;,
+            &quot;Circular comparison makes mix balance easy to discuss without reading a table or stacked bar labels.&quot;,
+            &quot;Use it when you want a more presentation-led view of composition patterns.&quot;,
+        ]
+        return insight_panel(&quot;Polar Balance Notes&quot;, lines)
+
+    leader = chart_df.nlargest(1, total_col).iloc[0]
+    capital_heavy_share = (chart_df[capital_col] &gt; chart_df[revenue_col]).mean() if not chart_df.empty else 0
+    lines = [
+        f&quot;{shorten_text(leader[label_column], 42)} appears as the largest bubble in this scatter view.&quot;,
+        f&quot;{capital_heavy_share:.1%} of the plotted {unit_label} have capital allocation above revenue allocation.&quot;,
+        &quot;Points above the notional diagonal are more capital-led, while points stretched right are more revenue-led.&quot;,
+        &quot;This chart is especially useful when you want to compare spending style instead of only total size.&quot;,
+    ]
+    return insight_panel(&quot;Scatter Reading Guide&quot;, lines)
+
+
+def seaborn_insights(view, scope, year_key, top_n):
+    _, _, total_col, year_label = current_columns(year_key)
+    chart_df, label_column, unit_label = get_scope_frame(scope)
+    chart_df = chart_df[chart_df[total_col] &gt; 0].copy()
+
+    if view == &quot;box&quot;:
+        latest_total_col = YEAR_CONFIG[LATEST_YEAR_KEY][&quot;total&quot;]
+        latest_median = chart_df[latest_total_col].median()
+        actual_median = chart_df[YEAR_CONFIG[&quot;actual&quot;][&quot;total&quot;]].median()
+        lines = [
+            f&quot;The median allocation moves from {format_budget(actual_median)} in Actual 2021-22 to {format_budget(latest_median)} in Budget 2023-24.&quot;,
+            &quot;The box shows the middle half of the distribution, while the dots reveal spread and outliers.&quot;,
+            &quot;This is a compact way to compare all fiscal views without switching charts.&quot;,
+            f&quot;With scope filtering, the same chart shifts from department spread to scheme spread inside {scope}.&quot; if scope != ALL_SCOPES else &quot;With the all-scope view, you can compare how departmental allocations spread across fiscal views.&quot;,
+        ]
+        return insight_panel(&quot;Boxplot Notes&quot;, lines)
+
+    if view == &quot;violin&quot;:
+        lines = [
+            &quot;The violin shape shows where allocations are densely concentrated across fiscal views.&quot;,
+            &quot;Wider sections indicate common allocation bands, while thinner sections indicate rarer values.&quot;,
+            &quot;This gives a richer picture of spread than a boxplot alone.&quot;,
+            &quot;Use it when distribution shape matters, not just median and outliers.&quot;,
+        ]
+        return insight_panel(&quot;Distribution Shape&quot;, lines)
+
+    if view == &quot;heatmap&quot;:
+        lines = [
+            f&quot;The heatmap compares the top {top_n} {unit_label} side by side across all fiscal views.&quot;,
+            &quot;Darker cells indicate heavier allocation concentration, making pattern shifts easy to detect.&quot;,
+            &quot;This is one of the fastest ways to compare movement across years without scanning many rows.&quot;,
+            &quot;Use it when you want a compact matrix view of the strongest entries.&quot;,
+        ]
+        return insight_panel(&quot;Heatmap Notes&quot;, lines)
+
+    if view == &quot;strip&quot;:
+        lines = [
+            &quot;Each dot represents one observed allocation, so you can see both spread and crowding across fiscal views.&quot;,
+            &quot;This keeps the raw observations visible instead of compressing them into summary statistics.&quot;,
+            &quot;It is especially helpful when you want to show clustering and variation at the same time.&quot;,
+            &quot;Use it when a median or quartile alone would hide too much of the data texture.&quot;,
+        ]
+        return insight_panel(&quot;Strip Plot Notes&quot;, lines)
+
+    if view == &quot;point&quot;:
+        lines = [
+            &quot;The point plot tracks the median allocation across the four fiscal views.&quot;,
+            &quot;It is a very clear chart for showing whether the middle of the distribution is rising, flat, or softening.&quot;,
+            &quot;Compared with the line and area charts, this one focuses on the typical allocation instead of the total envelope.&quot;,
+            &quot;Use it when you want a compact statistical trend view for presentation or viva discussion.&quot;,
+        ]
+        return insight_panel(&quot;Point Plot Notes&quot;, lines)
+
+    if view == &quot;swarm&quot;:
+        lines = [
+            f&quot;The swarm plot shows individual {unit_label} without overlap in {year_label}.&quot;,
+            &quot;Compared with a histogram, you can see exact crowding, gaps, and isolated high-value observations.&quot;,
+            &quot;This is useful when you want a raw-observation view but still want the chart to feel clean and organized.&quot;,
+            &quot;Use it when distribution texture matters more than summary lines.&quot;,
+        ]
+        return insight_panel(&quot;Swarm Plot Notes&quot;, lines)
+
+    if view == &quot;ecdf&quot;:
+        lines = [
+            &quot;The ECDF curve shows how quickly the cumulative share of observations builds across each fiscal view.&quot;,
+            &quot;Steeper early curves indicate many entries packed into lower allocation bands, while flatter sections reveal long tails.&quot;,
+            &quot;This is one of the best charts for comparing distribution shape without relying only on quartiles.&quot;,
+            &quot;Use it when you want to explain concentration and spread in one statistical view.&quot;,
+        ]
+        return insight_panel(&quot;ECDF Reading Guide&quot;, lines)
+
+    mean_value = chart_df[total_col].mean() if not chart_df.empty else 0
+    lines = [
+        f&quot;The histogram summarizes how {unit_label} are distributed in {year_label}.&quot;,
+        f&quot;The dashed reference line marks the mean at {format_budget(mean_value)}.&quot;,
+        &quot;The overall view is strongly skewed, which is why a few large heads dominate the upper end of the distribution.&quot;,
+        &quot;Use this plot when you want to explain whether the budget is broadly spread or concentrated in a handful of entries.&quot;,
+    ]
+    return insight_panel(&quot;Distribution Context&quot;, lines)
+
+
+def build_table(scope, year_key, top_n):
+    revenue_col, capital_col, total_col, year_label = current_columns(year_key)
+
+    if scope == ALL_SCOPES:
+        table_df = DEPARTMENT_SUMMARY.sort_values(total_col, ascending=False).head(top_n).copy()
+        table_df[&quot;capital_share&quot;] = table_df[capital_col].div(table_df[total_col]).fillna(0.0)
+        subtitle = f&quot;Top {top_n} ministries / departments in {year_label}&quot;
+        display_df = pd.DataFrame(
+            {
+                &quot;Ministry / Department&quot;: table_df[&quot;ministry_department&quot;],
+                &quot;Schemes&quot;: table_df[&quot;scheme_count&quot;],
+                &quot;Revenue (Rs. Cr)&quot;: table_df[revenue_col].map(lambda value: f&quot;{value:,.2f}&quot;),
+                &quot;Capital (Rs. Cr)&quot;: table_df[capital_col].map(lambda value: f&quot;{value:,.2f}&quot;),
+                &quot;Total (Rs. Cr)&quot;: table_df[total_col].map(lambda value: f&quot;{value:,.2f}&quot;),
+                &quot;Capital Share&quot;: table_df[&quot;capital_share&quot;].map(lambda value: f&quot;{value:.1%}&quot;),
+            }
+        )
+    else:
+        scoped_df = BUDGET_DF[BUDGET_DF[&quot;ministry_department&quot;].eq(scope)].copy()
+        scoped_df = scoped_df.sort_values(total_col, ascending=False).head(top_n)
+        scoped_df[&quot;capital_share&quot;] = scoped_df[capital_col].div(scoped_df[total_col]).fillna(0.0)
+        subtitle = f&quot;Top {top_n} schemes inside {scope} for {year_label}&quot;
+        display_df = pd.DataFrame(
+            {
+                &quot;Scheme&quot;: scoped_df[&quot;scheme&quot;].map(lambda value: shorten_text(value, 58)),
+                &quot;Category&quot;: scoped_df[&quot;category&quot;],
+                &quot;Revenue (Rs. Cr)&quot;: scoped_df[revenue_col].map(lambda value: f&quot;{value:,.2f}&quot;),
+                &quot;Capital (Rs. Cr)&quot;: scoped_df[capital_col].map(lambda value: f&quot;{value:,.2f}&quot;),
+                &quot;Total (Rs. Cr)&quot;: scoped_df[total_col].map(lambda value: f&quot;{value:,.2f}&quot;),
+                &quot;Capital Share&quot;: scoped_df[&quot;capital_share&quot;].map(lambda value: f&quot;{value:.1%}&quot;),
+            }
+        )
+
+    return html.Div(
+        children=[
+            html.P(subtitle, className=&quot;table-subtitle&quot;),
+            dash_table.DataTable(
+                data=display_df.to_dict(&quot;records&quot;),
+                columns=[{&quot;name&quot;: column, &quot;id&quot;: column} for column in display_df.columns],
+                page_size=min(10, len(display_df)),
+                sort_action=&quot;native&quot;,
+                style_table={&quot;overflowX&quot;: &quot;auto&quot;},
+                style_header={
+                    &quot;backgroundColor&quot;: &quot;#17324d&quot;,
+                    &quot;color&quot;: &quot;white&quot;,
+                    &quot;fontWeight&quot;: &quot;700&quot;,
+                    &quot;border&quot;: &quot;none&quot;,
+                    &quot;padding&quot;: &quot;14px&quot;,
+                },
+                style_data={
+                    &quot;backgroundColor&quot;: &quot;#fffdf8&quot;,
+                    &quot;color&quot;: &quot;#17324d&quot;,
+                    &quot;borderBottom&quot;: &quot;1px solid #eadfcf&quot;,
+                    &quot;padding&quot;: &quot;12px&quot;,
+                },
+                style_cell={
+                    &quot;textAlign&quot;: &quot;left&quot;,
+                    &quot;fontFamily&quot;: &quot;DM Sans, sans-serif&quot;,
+                    &quot;fontSize&quot;: &quot;14px&quot;,
+                    &quot;minWidth&quot;: &quot;140px&quot;,
+                    &quot;width&quot;: &quot;160px&quot;,
+                    &quot;maxWidth&quot;: &quot;320px&quot;,
+                    &quot;whiteSpace&quot;: &quot;normal&quot;,
+                },
+                style_data_conditional=[
+                    {&quot;if&quot;: {&quot;row_index&quot;: &quot;odd&quot;}, &quot;backgroundColor&quot;: &quot;#f8f2e8&quot;},
+                ],
+            ),
+        ]
+    )
+
+
+def build_team_grid():
+    return html.Div(
+        className=&quot;team-grid&quot;,
+        children=[
+            html.Div(
+                className=&quot;team-member&quot;,
+                children=[
+                    html.P(name, className=&quot;team-name&quot;),
+                    html.Span(roll_number, className=&quot;team-roll&quot;),
+                ],
+            )
+            for name, roll_number in TEAM_MEMBERS
+        ],
+    )
+
+
+def build_project_guide_callout():
+    return html.Div(
+        className=&quot;mentor-card&quot;,
+        children=[
+            html.P(&quot;Guided by&quot;, className=&quot;mentor-label&quot;),
+            html.H4(PROJECT_GUIDE, className=&quot;mentor-name&quot;),
+            html.Span(&quot;Project mentor&quot;, className=&quot;mentor-note&quot;),
+        ],
+    )
+
+
+def build_spotlight_card(kicker, title, note, figure, tone):
+    return html.Div(
+        className=f&quot;spotlight-card spotlight-{tone}&quot;,
+        children=[
+            html.Div(
+                className=&quot;spotlight-copy&quot;,
+                children=[
+                    html.P(kicker, className=&quot;spotlight-kicker&quot;),
+                    html.H3(title, className=&quot;spotlight-title&quot;),
+                    html.P(note, className=&quot;spotlight-note&quot;),
+                ],
+            ),
+            dcc.Graph(figure=figure, config={&quot;displayModeBar&quot;: False}, className=&quot;spotlight-graph&quot;),
+        ],
+    )
+
+
+def build_spotlight_cards(scope, year_key, top_n):
+    revenue_col, capital_col, total_col, year_label = current_columns(year_key)
+    selected = resolve_scope_totals(scope)
+    total_value = selected[total_col]
+    capital_share = selected[capital_col] / total_value if total_value else 0
+    top_count = min(max(int(top_n), 3), 5)
+    focus_label = &quot;departments&quot; if scope == ALL_SCOPES else &quot;schemes&quot;
+
+    return [
+        build_spotlight_card(
+            &quot;Fiscal trajectory&quot;,
+            &quot;Four-view movement&quot;,
+            f&quot;{scope_title(scope)} from Actual 2021-22 to {year_label}.&quot;,
+            create_spotlight_trend_chart(scope),
+            &quot;navy&quot;,
+        ),
+        build_spotlight_card(
+            &quot;Balance split&quot;,
+            f&quot;{capital_share:.1%} capital share&quot;,
+            f&quot;Revenue-capital mix for {scope_title(scope)} in {year_label}.&quot;,
+            create_spotlight_mix_chart(scope, year_key),
+            &quot;teal&quot;,
+        ),
+        build_spotlight_card(
+            &quot;Leadership board&quot;,
+            f&quot;Top {top_count} {focus_label}&quot;,
+            f&quot;Fast ranking view for the current fiscal lens: {year_label}.&quot;,
+            create_spotlight_rank_chart(scope, year_key, top_count),
+            &quot;gold&quot;,
+        ),
+    ]
+
+
+def build_welcome_layout():
+    latest_total = OVERALL_TOTALS[YEAR_CONFIG[LATEST_YEAR_KEY][&quot;total&quot;]]
+    latest_capital = OVERALL_TOTALS[YEAR_CONFIG[LATEST_YEAR_KEY][&quot;capital&quot;]]
+    capital_share = latest_capital / latest_total if latest_total else 0
+    latest_revenue = OVERALL_TOTALS[YEAR_CONFIG[LATEST_YEAR_KEY][&quot;revenue&quot;]]
+    revenue_share = latest_revenue / latest_total if latest_total else 0
+    actual_total = OVERALL_TOTALS[YEAR_CONFIG[&quot;actual&quot;][&quot;total&quot;]]
+    growth = ((latest_total - actual_total) / actual_total) if actual_total else 0
+    actual_leader = DEPARTMENT_SUMMARY.nlargest(1, YEAR_CONFIG[&quot;actual&quot;][&quot;total&quot;]).iloc[0]
+
+    return html.Div(
+        className=&quot;screen welcome-page&quot;,
+        children=[
+            html.Div(
+                className=&quot;welcome-shell&quot;,
+                children=[
+                    html.Div(
+                        className=&quot;hero-card&quot;,
+                        children=[
+                            html.Div(&quot;Premium Analytics Suite&quot;, className=&quot;eyebrow&quot;),
+                            html.H1(&quot;Indian Union Budget Analysis&quot;),
+                            html.P(
+                                &quot;Premium analytics for ministry allocations, scheme-level distribution, and fiscal movement from FY 2021-22 to FY 2023-24.&quot;
+                            ),
+                            build_meta_strip(
+                                [
+                                    &quot;FY 2021-22 to FY 2023-24&quot;,
+                                    f&quot;{len(DEPARTMENT_SUMMARY)} portfolio scopes&quot;,
+                                    f&quot;{int(OVERALL_TOTALS[&#x27;scheme_count&#x27;])} schemes mapped&quot;,
+                                    f&quot;{TOTAL_GRAPH_COUNT} chart views&quot;,
+                                ]
+                            ),
+                            html.Div(
+                                className=&quot;hero-actions&quot;,
+                                children=[
+                                    dcc.Link(
+                                        html.Button(&quot;Open Dashboard&quot;, className=&quot;primary-button&quot;),
+                                        href=&quot;/login&quot;,
+                                    ),
+                                    html.Div(
+                                        f&quot;Latest budget envelope: {format_budget(latest_total)}&quot;,
+                                        className=&quot;hero-note&quot;,
+                                    ),
+                                ],
+                            ),
+                            build_signal_band(
+                                [
+                                    (&quot;Revenue mix&quot;, f&quot;{revenue_share:.1%}&quot;),
+                                    (&quot;Capital mix&quot;, f&quot;{capital_share:.1%}&quot;),
+                                    (&quot;Top 2023-24 scope&quot;, shorten_text(TOP_DEPARTMENT_ROW[&quot;ministry_department&quot;], 26)),
+                                ]
+                            ),
+                            html.Div(
+                                className=&quot;hero-highlight-grid&quot;,
+                                children=[
+                                    html.Div(
+                                        className=&quot;highlight-card&quot;,
+                                        children=[
+                                            html.P(&quot;Portfolio Coverage&quot;),
+                                            html.H3(f&quot;{len(DEPARTMENT_SUMMARY)} scopes&quot;),
+                                            html.Span(&quot;Portfolio-level comparisons across ministries and departments&quot;),
+                                        ],
+                                    ),
+                                    html.Div(
+                                        className=&quot;highlight-card&quot;,
+                                        children=[
+                                            html.P(&quot;Scheme Depth&quot;),
+                                            html.H3(f&quot;{int(OVERALL_TOTALS[&#x27;scheme_count&#x27;])} schemes&quot;),
+                                            html.Span(&quot;Scheme-level line items ready for drilldown&quot;),
+                                        ],
+                                    ),
+                                    html.Div(
+                                        className=&quot;highlight-card&quot;,
+                                        children=[
+                                            html.P(&quot;Latest Budget View&quot;),
+                                            html.H3(compact_budget(latest_total)),
+                                            html.Span(&quot;Budget Estimates 2023-24 across the full allocation map&quot;),
+                                        ],
+                                    ),
+                                    html.Div(
+                                        className=&quot;highlight-card&quot;,
+                                        children=[
+                                            html.P(&quot;Capital Tilt&quot;),
+                                            html.H3(f&quot;{capital_share:.1%}&quot;),
+                                            html.Span(f&quot;Capital intensity with {growth:.1%} growth over actuals&quot;),
+                                        ],
+                                    ),
+                                ],
+                            ),
+                        ],
+                    ),
+                    html.Div(
+                        className=&quot;stats-card&quot;,
+                        children=[
+                            html.Div(
+                                className=&quot;institution-banner&quot;,
+                                children=[
+                                    html.Div(
+                                        className=&quot;institution-logo-shell&quot;,
+                                        children=[
+                                            html.Img(
+                                                src=&quot;/assets/cutm-logo.jpeg&quot;,
+                                                alt=&quot;Centurion University of Technology and Management logo&quot;,
+                                                className=&quot;institution-logo&quot;,
+                                            ),
+                                        ],
+                                    ),
+                                    html.Div(
+                                        className=&quot;institution-copy&quot;,
+                                        children=[
+                                            html.P(&quot;Institution&quot;, className=&quot;institution-kicker&quot;),
+                                            html.H4(&quot;Centurion University&quot;, className=&quot;institution-name&quot;),
+                                            html.P(
+                                                &quot;Technology and Management&quot;,
+                                                className=&quot;institution-subtitle&quot;,
+                                            ),
+                                        ],
+                                    ),
+                                ],
+                            ),
+                            html.Div(&quot;Project Team&quot;, className=&quot;eyebrow&quot;),
+                            html.H3(&quot;Core Contributors&quot;),
+                            build_team_grid(),
+                            build_project_guide_callout(),
+                            html.H3(&quot;Budget Signals&quot;),
+                            html.Div(
+                                className=&quot;stats-list&quot;,
+                                children=[
+                                    html.Div(
+                                        className=&quot;stats-item&quot;,
+                                        children=[
+                                            html.Span(&quot;01&quot;, className=&quot;stats-index&quot;),
+                                            html.Div(
+                                                [
+                                                    html.H4(&quot;Latest budget expands materially&quot;),
+                                                    html.P(
+                                                        f&quot;Total allocation grows by {growth:.1%} from Actual 2021-22 to Budget 2023-24.&quot;
+                                                    ),
+                                                ]
+                                            ),
+                                        ],
+                                    ),
+                                    html.Div(
+                                        className=&quot;stats-item&quot;,
+                                        children=[
+                                            html.Span(&quot;02&quot;, className=&quot;stats-index&quot;),
+                                            html.Div(
+                                                [
+                                                    html.H4(&quot;Road transport leads the latest cycle&quot;),
+                                                    html.P(
+                                                        f&quot;{TOP_DEPARTMENT_ROW[&#x27;ministry_department&#x27;]} tops Budget 2023-24 at {format_budget(TOP_DEPARTMENT_ROW[YEAR_CONFIG[LATEST_YEAR_KEY][&#x27;total&#x27;]])}.&quot;
+                                                    ),
+                                                ]
+                                            ),
+                                        ],
+                                    ),
+                                    html.Div(
+                                        className=&quot;stats-item&quot;,
+                                        children=[
+                                            html.Span(&quot;03&quot;, className=&quot;stats-index&quot;),
+                                            html.Div(
+                                                [
+                                                    html.H4(&quot;Food distribution led actuals&quot;),
+                                                    html.P(
+                                                        f&quot;{actual_leader[&#x27;ministry_department&#x27;]} led Actual 2021-22 at {format_budget(actual_leader[YEAR_CONFIG[&#x27;actual&#x27;][&#x27;total&#x27;]])}.&quot;
+                                                    ),
+                                                ]
+                                            ),
+                                        ],
+                                    ),
+                                ],
+                            ),
+                        ],
+                    ),
+                ],
+            ),
+        ],
+    )
+
+
+def build_login_layout():
+    latest_total = OVERALL_TOTALS[YEAR_CONFIG[LATEST_YEAR_KEY][&quot;total&quot;]]
+    latest_capital = OVERALL_TOTALS[YEAR_CONFIG[LATEST_YEAR_KEY][&quot;capital&quot;]]
+    capital_share = latest_capital / latest_total if latest_total else 0
+    latest_revenue = OVERALL_TOTALS[YEAR_CONFIG[LATEST_YEAR_KEY][&quot;revenue&quot;]]
+    revenue_share = latest_revenue / latest_total if latest_total else 0
+
+    return html.Div(
+        className=&quot;screen login-page&quot;,
+        children=[
+            html.Div(
+                className=&quot;login-shell&quot;,
+                children=[
+                    html.Div(
+                        className=&quot;login-showcase&quot;,
+                        children=[
+                            html.Div(&quot;Secure Workspace&quot;, className=&quot;eyebrow&quot;),
+                            html.H2(&quot;Indian Union Budget Analysis&quot;),
+                            html.P(
+                                &quot;A premium dashboard for ministry, department, and scheme-level budget analysis.&quot;
+                            ),
+                            build_meta_strip(
+                                [
+                                    &quot;4 fiscal lenses&quot;,
+                                    f&quot;{len(DEPARTMENT_SUMMARY)} scopes&quot;,
+                                    f&quot;{int(OVERALL_TOTALS[&#x27;scheme_count&#x27;])} schemes&quot;,
+                                    f&quot;{TOTAL_GRAPH_COUNT} chart views&quot;,
+                                ]
+                            ),
+                            html.Div(
+                                className=&quot;showcase-points&quot;,
+                                children=[
+                                    html.Div(&quot;Actual, budget, revised, and latest fiscal views&quot;),
+                                    html.Div(&quot;Ministry and scheme-level allocation analysis&quot;),
+                                    html.Div(f&quot;{TOTAL_GRAPH_COUNT} premium chart views in one workspace&quot;),
+                                ],
+                            ),
+                            build_signal_band(
+                                [
+                                    (&quot;Latest envelope&quot;, compact_budget(latest_total)),
+                                    (&quot;Revenue share&quot;, f&quot;{revenue_share:.1%}&quot;),
+                                    (&quot;Capital share&quot;, f&quot;{capital_share:.1%}&quot;),
+                                ],
+                                class_name=&quot;signal-band signal-band-compact&quot;,
+                            ),
+                            html.Div(
+                                className=&quot;showcase-metrics&quot;,
+                                children=[
+                                    html.Div(
+                                        className=&quot;mini-stat&quot;,
+                                        children=[
+                                            html.P(&quot;Top allocation&quot;),
+                                            html.H4(shorten_text(TOP_DEPARTMENT_ROW[&quot;ministry_department&quot;], 26)),
+                                        ],
+                                    ),
+                                    html.Div(
+                                        className=&quot;mini-stat&quot;,
+                                        children=[
+                                            html.P(&quot;Capital share&quot;),
+                                            html.H4(f&quot;{capital_share:.1%}&quot;),
+                                        ],
+                                    ),
+                                ],
+                            ),
+                        ],
+                    ),
+                    html.Div(
+                        className=&quot;login-panel&quot;,
+                        children=[
+                            html.Div(
+                                className=&quot;panel-header&quot;,
+                                children=[
+                                    html.Div(
+                                        [
+                                            html.Div(&quot;Admin Access&quot;, className=&quot;eyebrow&quot;),
+                                            html.H3(&quot;Sign in&quot;),
+                                            html.P(
+                                                &quot;Secure access to the dashboard.&quot;,
+                                                className=&quot;panel-note&quot;,
+                                            ),
+                                        ]
+                                    ),
+                                    html.Div(&quot;Secure Session&quot;, className=&quot;security-pill&quot;),
+                                ],
+                            ),
+                            html.Div(
+                                className=&quot;login-guidance&quot;,
+                                children=[
+                                    html.Div(&quot;Clear entry fields&quot;, className=&quot;guide-chip&quot;),
+                                    html.P(
+                                        &quot;Enter your full admin ID and password. Use Show whenever you want to verify the password before opening the dashboard.&quot;
+                                    ),
+                                ],
+                            ),
+                            html.Div(
+                                className=&quot;input-block&quot;,
+                                children=[
+                                    html.Div(
+                                        className=&quot;field-row&quot;,
+                                        children=[
+                                            html.Label(&quot;Username&quot;, htmlFor=&quot;uname&quot;, className=&quot;field-label&quot;),
+                                        ],
+                                    ),
+                                    html.Div(
+                                        className=&quot;input-shell&quot;,
+                                        children=[
+                                            html.Span(&quot;ID&quot;, className=&quot;input-prefix&quot;),
+                                            dcc.Input(
+                                                id=&quot;uname&quot;,
+                                                type=&quot;text&quot;,
+                                                placeholder=&quot;Enter your username&quot;,
+                                                className=&quot;app-input app-input-inline&quot;,
+                                            ),
+                                        ],
+                                    ),
+                                ],
+                            ),
+                            html.Div(
+                                className=&quot;input-block&quot;,
+                                children=[
+                                    html.Div(
+                                        className=&quot;field-row&quot;,
+                                        children=[
+                                            html.Label(&quot;Password&quot;, htmlFor=&quot;pwd&quot;, className=&quot;field-label&quot;),
+                                            html.Button(
+                                                &quot;Show&quot;,
+                                                id=&quot;toggle-password-btn&quot;,
+                                                n_clicks=0,
+                                                className=&quot;inline-action&quot;,
+                                                type=&quot;button&quot;,
+                                            ),
+                                        ],
+                                    ),
+                                    html.Div(
+                                        className=&quot;input-shell&quot;,
+                                        children=[
+                                            html.Span(&quot;KEY&quot;, className=&quot;input-prefix&quot;),
+                                            dcc.Input(
+                                                id=&quot;pwd&quot;,
+                                                type=&quot;password&quot;,
+                                                placeholder=&quot;Enter your password&quot;,
+                                                className=&quot;app-input app-input-inline&quot;,
+                                            ),
+                                        ],
+                                    ),
+                                ],
+                            ),
+                            html.Button(&quot;Enter Dashboard&quot;, id=&quot;login-btn&quot;, n_clicks=0, className=&quot;primary-button full-width&quot;),
+                            html.Div(id=&quot;login-err&quot;, className=&quot;error-text&quot;),
+                            html.Div(
+                                className=&quot;panel-footer&quot;,
+                                children=[
+                                    dcc.Link(&quot;Return to home&quot;, href=&quot;/&quot;, className=&quot;back-link&quot;),
+                                    html.Div(&quot;Protected analytics layer&quot;, className=&quot;footer-chip&quot;),
+                                ],
+                            ),
+                        ],
+                    ),
+                ],
+            )
+        ],
+    )
+
+
+def build_dashboard_layout():
+    latest_total = OVERALL_TOTALS[YEAR_CONFIG[LATEST_YEAR_KEY][&quot;total&quot;]]
+    actual_total = OVERALL_TOTALS[YEAR_CONFIG[&quot;actual&quot;][&quot;total&quot;]]
+    revised_total = OVERALL_TOTALS[YEAR_CONFIG[&quot;revised22&quot;][&quot;total&quot;]]
+    latest_capital = OVERALL_TOTALS[YEAR_CONFIG[LATEST_YEAR_KEY][&quot;capital&quot;]]
+    latest_revenue = OVERALL_TOTALS[YEAR_CONFIG[LATEST_YEAR_KEY][&quot;revenue&quot;]]
+    capital_share = latest_capital / latest_total if latest_total else 0
+    revenue_share = latest_revenue / latest_total if latest_total else 0
+    growth = ((latest_total - actual_total) / actual_total) if actual_total else 0
+    latest_change = latest_total - revised_total
+
+    return html.Div(
+        className=&quot;screen dashboard-page&quot;,
+        children=[
+            html.Div(
+                className=&quot;dashboard-shell&quot;,
+                children=[
+                    html.Div(
+                        className=&quot;dashboard-header&quot;,
+                        children=[
+                            html.Div(
+                                className=&quot;brand-block&quot;,
+                                children=[
+                                    html.Div(&quot;Premium Analytics Suite&quot;, className=&quot;eyebrow&quot;),
+                                    html.H1(
+                                        &quot;Indian Union Budget Analysis&quot;,
+                                        style={
+                                            &quot;color&quot;: &quot;#16283d&quot;,
+                                            &quot;opacity&quot;: 1,
+                                            &quot;textShadow&quot;: &quot;0 1px 0 rgba(255, 255, 255, 0.35)&quot;,
+                                        },
+                                    ),
+                                    html.P(
+                                        &quot;A premium dashboard for reading allocation concentration, capital-revenue balance, and multi-year movement across the Indian Union Budget.&quot;
+                                    ),
+                                    build_meta_strip(
+                                        [
+                                            &quot;FY 2021-22 to FY 2023-24&quot;,
+                                            f&quot;Latest envelope {compact_budget(latest_total)}&quot;,
+                                            f&quot;Capital share {capital_share:.1%}&quot;,
+                                            f&quot;{TOTAL_GRAPH_COUNT} chart views&quot;,
+                                        ]
+                                    ),
+                                    build_signal_band(
+                                        [
+                                            (&quot;Latest lens&quot;, YEAR_CONFIG[LATEST_YEAR_KEY][&quot;label&quot;]),
+                                            (&quot;Revenue share&quot;, f&quot;{revenue_share:.1%}&quot;),
+                                            (&quot;Capital share&quot;, f&quot;{capital_share:.1%}&quot;),
+                                            (&quot;Lead scope&quot;, shorten_text(TOP_DEPARTMENT_ROW[&quot;ministry_department&quot;], 24)),
+                                        ],
+                                        class_name=&quot;signal-band signal-band-compact&quot;,
+                                    ),
+                                    html.Div(
+                                        &quot;Use the controls to refresh cards, charts, and tables instantly.&quot;,
+                                        className=&quot;dashboard-note&quot;,
+                                    ),
+                                ],
+                            ),
+                            html.Div(
+                                className=&quot;header-actions&quot;,
+                                children=[
+                                    html.Div(
+                                        className=&quot;showcase-metrics&quot;,
+                                        children=[
+                                            html.Div(
+                                                className=&quot;mini-stat&quot;,
+                                                children=[
+                                                    html.P(&quot;Scopes&quot;),
+                                                    html.H4(str(len(DEPARTMENT_SUMMARY))),
+                                                ],
+                                            ),
+                                            html.Div(
+                                                className=&quot;mini-stat&quot;,
+                                                children=[
+                                                    html.P(&quot;Schemes&quot;),
+                                                    html.H4(str(int(OVERALL_TOTALS[&quot;scheme_count&quot;]))),
+                                                ],
+                                            ),
+                                            html.Div(
+                                                className=&quot;mini-stat&quot;,
+                                                children=[
+                                                    html.P(&quot;Growth&quot;),
+                                                    html.H4(f&quot;{growth:.1%}&quot;),
+                                                ],
+                                            ),
+                                        ],
+                                    ),
+                                    html.Div(
+                                        className=&quot;header-story-card&quot;,
+                                        children=[
+                                            html.P(&quot;Command Deck&quot;, className=&quot;story-kicker&quot;),
+                                            html.H3(&quot;Budget pulse&quot;),
+                                            html.Div(
+                                                className=&quot;story-row&quot;,
+                                                children=[
+                                                    html.Span(&quot;Latest 2023-24 envelope&quot;),
+                                                    html.Strong(compact_budget(latest_total)),
+                                                ],
+                                            ),
+                                            html.Div(
+                                                className=&quot;story-row&quot;,
+                                                children=[
+                                                    html.Span(&quot;Change vs revised 2022-23&quot;),
+                                                    html.Strong(
+                                                        compact_budget(abs(latest_change))
+                                                        if latest_change &gt;= 0
+                                                        else f&quot;-{compact_budget(abs(latest_change))}&quot;
+                                                    ),
+                                                ],
+                                            ),
+                                            html.Div(
+                                                className=&quot;story-progress&quot;,
+                                                children=[
+                                                    html.Div(
+                                                        className=&quot;story-progress-head&quot;,
+                                                        children=[
+                                                            html.Span(&quot;Revenue share&quot;),
+                                                            html.Strong(f&quot;{revenue_share:.1%}&quot;),
+                                                        ],
+                                                    ),
+                                                    html.Div(
+                                                        className=&quot;story-bar&quot;,
+                                                        children=[
+                                                            html.Span(
+                                                                className=&quot;story-bar-fill story-bar-revenue&quot;,
+                                                                style={&quot;width&quot;: f&quot;{revenue_share * 100:.1f}%&quot;},
+                                                            )
+                                                        ],
+                                                    ),
+                                                ],
+                                            ),
+                                            html.Div(
+                                                className=&quot;story-progress&quot;,
+                                                children=[
+                                                    html.Div(
+                                                        className=&quot;story-progress-head&quot;,
+                                                        children=[
+                                                            html.Span(&quot;Capital share&quot;),
+                                                            html.Strong(f&quot;{capital_share:.1%}&quot;),
+                                                        ],
+                                                    ),
+                                                    html.Div(
+                                                        className=&quot;story-bar&quot;,
+                                                        children=[
+                                                            html.Span(
+                                                                className=&quot;story-bar-fill story-bar-capital&quot;,
+                                                                style={&quot;width&quot;: f&quot;{capital_share * 100:.1f}%&quot;},
+                                                            )
+                                                        ],
+                                                    ),
+                                                ],
+                                            ),
+                                            html.Div(
+                                                className=&quot;story-chip-row&quot;,
+                                                children=[
+                                                    html.Span(YEAR_CONFIG[LATEST_YEAR_KEY][&quot;label&quot;], className=&quot;story-chip&quot;),
+                                                    html.Span(shorten_text(TOP_DEPARTMENT_ROW[&quot;ministry_department&quot;], 24), className=&quot;story-chip&quot;),
+                                                ],
+                                            ),
+                                        ],
+                                    ),
+                                    html.Button(&quot;Logout&quot;, id=&quot;logout-btn&quot;, className=&quot;ghost-button&quot;),
+                                ],
+                            ),
+                        ],
+                    ),
+                    html.Div(
+                        className=&quot;filter-panel&quot;,
+                        children=[
+                            html.Div(
+                                className=&quot;filter-card filter-card-wide&quot;,
+                                children=[
+                                    html.P(&quot;Portfolio&quot;, className=&quot;filter-label&quot;),
+                                    dcc.Dropdown(
+                                        id=&quot;scope-filter&quot;,
+                                        options=SCOPE_OPTIONS,
+                                        value=ALL_SCOPES,
+                                        clearable=False,
+                                    ),
+                                ],
+                            ),
+                            html.Div(
+                                className=&quot;filter-card&quot;,
+                                children=[
+                                    html.P(&quot;Fiscal Lens&quot;, className=&quot;filter-label&quot;),
+                                    dcc.RadioItems(
+                                        id=&quot;year-filter&quot;,
+                                        options=[
+                                            {&quot;label&quot;: YEAR_CONFIG[key][&quot;label&quot;], &quot;value&quot;: key}
+                                            for key in YEAR_ORDER
+                                        ],
+                                        value=LATEST_YEAR_KEY,
+                                        className=&quot;metric-radio&quot;,
+                                        inputClassName=&quot;metric-radio-input&quot;,
+                                        labelClassName=&quot;metric-radio-label&quot;,
+                                    ),
+                                ],
+                            ),
+                            html.Div(
+                                className=&quot;filter-card&quot;,
+                                children=[
+                                    html.P(&quot;Focus Count&quot;, className=&quot;filter-label&quot;),
+                                    dcc.Slider(
+                                        id=&quot;top-n-slider&quot;,
+                                        min=5,
+                                        max=15,
+                                        step=1,
+                                        value=8,
+                                        marks={value: str(value) for value in [5, 8, 10, 12, 15]},
+                                    ),
+                                ],
+                            ),
+                        ],
+                    ),
+                    html.Div(
+                        className=&quot;dashboard-section-head&quot;,
+                        children=[
+                            html.Div(
+                                [
+                                    html.P(&quot;Live Snapshot&quot;, className=&quot;section-kicker&quot;),
+                                    html.H2(&quot;Executive spotlight&quot;),
+                                    html.P(
+                                        &quot;Three always-on graphs update with every filter so the key budget story stays visible before you dive into the full chart studio.&quot;,
+                                        className=&quot;section-note&quot;,
+                                    ),
+                                ]
+                            ),
+                            html.Div(f&quot;{SPOTLIGHT_GRAPH_COUNT} quick graphs&quot;, className=&quot;section-chip&quot;),
+                        ],
+                    ),
+                    html.Div(id=&quot;dashboard-spotlight&quot;, className=&quot;spotlight-grid&quot;),
+                    html.Div(
+                        className=&quot;dashboard-section-head dashboard-section-head-tight&quot;,
+                        children=[
+                            html.Div(
+                                [
+                                    html.P(&quot;Performance Cards&quot;, className=&quot;section-kicker&quot;),
+                                    html.H2(&quot;Scope and allocation summary&quot;),
+                                    html.P(
+                                        &quot;These KPI cards adapt to the selected ministry, fiscal lens, and focus count so the main story stays readable before you inspect individual charts.&quot;,
+                                        className=&quot;section-note&quot;,
+                                    ),
+                                ]
+                            ),
+                            html.Div(f&quot;{len(MATPLOTLIB_OPTIONS) + len(PLOTLY_OPTIONS) + len(SEABORN_OPTIONS)} selectable charts&quot;, className=&quot;section-chip&quot;),
+                        ],
+                    ),
+                    html.Div(id=&quot;kpi-grid&quot;, className=&quot;kpi-grid&quot;),
+                    html.Div(
+                        className=&quot;viz-grid&quot;,
+                        children=[
+                            html.Div(
+                                className=&quot;viz-card&quot;,
+                                children=[
+                                    html.Div(
+                                        className=&quot;viz-head&quot;,
+                                        children=[
+                                            html.Div(
+                                                [
+                                                    html.H3(&quot;Allocation Studio&quot;),
+                                                    html.P(&quot;Composition and ranked allocation views&quot;),
+                                                ]
+                                            ),
+                                            dcc.Dropdown(
+                                                id=&quot;mpl-view&quot;,
+                                                options=MATPLOTLIB_OPTIONS,
+                                                value=&quot;pie&quot;,
+                                                clearable=False,
+                                                className=&quot;view-dropdown&quot;,
+                                            ),
+                                        ],
+                                    ),
+                                    html.Div(id=&quot;matplotlib-output&quot;),
+                                ],
+                            ),
+                            html.Div(
+                                className=&quot;viz-card&quot;,
+                                children=[
+                                    html.Div(
+                                        className=&quot;viz-head&quot;,
+                                        children=[
+                                            html.Div(
+                                                [
+                                                    html.H3(&quot;Concentration Lens&quot;),
+                                                    html.P(&quot;Interactive concentration and balance views&quot;),
+                                                ]
+                                            ),
+                                            dcc.Dropdown(
+                                                id=&quot;plotly-view&quot;,
+                                                options=PLOTLY_OPTIONS,
+                                                value=&quot;funnel&quot;,
+                                                clearable=False,
+                                                className=&quot;view-dropdown&quot;,
+                                            ),
+                                        ],
+                                    ),
+                                    html.Div(id=&quot;plotly-output&quot;),
+                                ],
+                            ),
+                            html.Div(
+                                className=&quot;viz-card&quot;,
+                                children=[
+                                    html.Div(
+                                        className=&quot;viz-head&quot;,
+                                        children=[
+                                            html.Div(
+                                                [
+                                                    html.H3(&quot;Distribution Lab&quot;),
+                                                    html.P(&quot;Spread and outlier analysis across fiscal views&quot;),
+                                                ]
+                                            ),
+                                            dcc.Dropdown(
+                                                id=&quot;seaborn-view&quot;,
+                                                options=SEABORN_OPTIONS,
+                                                value=&quot;box&quot;,
+                                                clearable=False,
+                                                className=&quot;view-dropdown&quot;,
+                                            ),
+                                        ],
+                                    ),
+                                    html.Div(id=&quot;seaborn-output&quot;),
+                                ],
+                            ),
+                        ],
+                    ),
+                    html.Div(
+                        className=&quot;table-card&quot;,
+                        children=[
+                            html.Div(
+                                className=&quot;viz-head&quot;,
+                                children=[
+                                    html.Div(
+                                        [
+                                            html.H3(&quot;Data Snapshot&quot;),
+                                            html.P(&quot;Ranked table for the current portfolio selection&quot;),
+                                        ]
+                                    )
+                                ],
+                            ),
+                            html.Div(id=&quot;table-output&quot;),
+                        ],
+                    ),
+                ],
+            )
+        ],
+    )
+
+
+welcome_layout = build_welcome_layout()
+login_layout = build_login_layout()
+dashboard_layout = build_dashboard_layout()
+
+
+app = Dash(
+    &quot;indian_union_budget_dash&quot;,
+    suppress_callback_exceptions=True,
+    assets_folder=str(BASE_DIR / &quot;assets&quot;),
+    meta_tags=[{&quot;name&quot;: &quot;viewport&quot;, &quot;content&quot;: &quot;width=device-width, initial-scale=1&quot;}],
+)
+app.title = &quot;Indian Union Budget Analysis&quot;
+
+app.layout = html.Div(
+    [
+        dcc.Location(id=&quot;url&quot;, refresh=False),
+        dcc.Store(id=&quot;auth-store&quot;, storage_type=&quot;session&quot;, data={&quot;authenticated&quot;: False}),
+        html.Div(id=&quot;page-content&quot;),
+    ]
+)
+app.validation_layout = html.Div([app.layout, welcome_layout, login_layout, dashboard_layout])
+
+
+@app.callback(Output(&quot;page-content&quot;, &quot;children&quot;), Input(&quot;url&quot;, &quot;pathname&quot;), Input(&quot;auth-store&quot;, &quot;data&quot;))
+def display_page(pathname, auth_data):
+    is_authenticated = bool(auth_data and auth_data.get(&quot;authenticated&quot;))
+
+    if pathname == &quot;/login&quot;:
+        return login_layout
+
+    if pathname in {&quot;/home&quot;, &quot;/dashboard&quot;}:
+        return dashboard_layout if is_authenticated else login_layout
+
+    return welcome_layout
+
+
+@app.callback(
+    Output(&quot;auth-store&quot;, &quot;data&quot;),
+    Output(&quot;url&quot;, &quot;pathname&quot;),
+    Output(&quot;login-err&quot;, &quot;children&quot;),
+    Input(&quot;login-btn&quot;, &quot;n_clicks&quot;),
+    Input(&quot;uname&quot;, &quot;n_submit&quot;),
+    Input(&quot;pwd&quot;, &quot;n_submit&quot;),
+    State(&quot;uname&quot;, &quot;value&quot;),
+    State(&quot;pwd&quot;, &quot;value&quot;),
+    prevent_initial_call=True,
+)
+def login_auth(_, __, ___, username, password):
+    entered_user = (username or &quot;&quot;).strip()
+    entered_password = (password or &quot;&quot;).strip()
+
+    if not entered_user or not entered_password:
+        return no_update, no_update, &quot;Enter both username and password.&quot;
+
+    if entered_user == VALID_USERNAME and entered_password == VALID_PASSWORD:
+        return {&quot;authenticated&quot;: True, &quot;username&quot;: entered_user}, &quot;/home&quot;, &quot;&quot;
+
+    return no_update, no_update, &quot;Invalid username or password.&quot;
+
+
+@app.callback(
+    Output(&quot;login-err&quot;, &quot;children&quot;, allow_duplicate=True),
+    Input(&quot;uname&quot;, &quot;value&quot;),
+    Input(&quot;pwd&quot;, &quot;value&quot;),
+    prevent_initial_call=True,
+)
+def clear_login_error(_, __):
+    return &quot;&quot;
+
+
+@app.callback(
+    Output(&quot;pwd&quot;, &quot;type&quot;),
+    Output(&quot;toggle-password-btn&quot;, &quot;children&quot;),
+    Input(&quot;toggle-password-btn&quot;, &quot;n_clicks&quot;),
+)
+def toggle_password_visibility(n_clicks):
+    is_visible = bool(n_clicks and n_clicks % 2)
+    if is_visible:
+        return &quot;text&quot;, &quot;Hide&quot;
+    return &quot;password&quot;, &quot;Show&quot;
+
+
+@app.callback(
+    Output(&quot;auth-store&quot;, &quot;data&quot;, allow_duplicate=True),
+    Output(&quot;url&quot;, &quot;pathname&quot;, allow_duplicate=True),
+    Input(&quot;logout-btn&quot;, &quot;n_clicks&quot;),
+    prevent_initial_call=True,
+)
+def logout(_):
+    return {&quot;authenticated&quot;: False}, &quot;/login&quot;
+
+
+@app.callback(
+    Output(&quot;dashboard-spotlight&quot;, &quot;children&quot;),
+    Input(&quot;scope-filter&quot;, &quot;value&quot;),
+    Input(&quot;year-filter&quot;, &quot;value&quot;),
+    Input(&quot;top-n-slider&quot;, &quot;value&quot;),
+)
+def update_dashboard_spotlight(scope, year_key, top_n):
+    return build_spotlight_cards(scope, year_key, top_n)
+
+
+@app.callback(
+    Output(&quot;kpi-grid&quot;, &quot;children&quot;),
+    Input(&quot;scope-filter&quot;, &quot;value&quot;),
+    Input(&quot;year-filter&quot;, &quot;value&quot;),
+)
+def update_kpis(scope, year_key):
+    return build_kpi_cards(scope, year_key)
+
+
+@app.callback(
+    Output(&quot;matplotlib-output&quot;, &quot;children&quot;),
+    Input(&quot;mpl-view&quot;, &quot;value&quot;),
+    Input(&quot;scope-filter&quot;, &quot;value&quot;),
+    Input(&quot;year-filter&quot;, &quot;value&quot;),
+    Input(&quot;top-n-slider&quot;, &quot;value&quot;),
+)
+def update_matplotlib_panel(view, scope, year_key, top_n):
+    if view == &quot;pie&quot;:
+        image_src = create_allocation_mix_pie(scope, year_key)
+    elif view == &quot;stem&quot;:
+        image_src = create_stem_plot(scope, year_key, top_n)
+    elif view == &quot;line&quot;:
+        image_src = create_fiscal_trend_line(scope)
+    elif view == &quot;area&quot;:
+        image_src = create_area_trend_chart(scope)
+    elif view == &quot;sharebar&quot;:
+        image_src = create_share_comparison_chart(scope)
+    elif view == &quot;delta&quot;:
+        image_src = create_growth_delta_chart(scope)
+    elif view == &quot;lollipop&quot;:
+        image_src = create_lollipop_chart(scope, year_key, top_n)
+    else:
+        image_src = create_stacked_mix_bar(scope)
+    return html.Div(
+        className=&quot;viz-body&quot;,
+        children=[
+            html.Div(
+                className=&quot;image-wrap&quot;,
+                children=[html.Img(src=image_src, className=&quot;viz-image&quot;, alt=&quot;Matplotlib budget chart&quot;)],
+            ),
+            matplotlib_insights(view, scope, year_key, top_n),
+        ],
+    )
+
+
+@app.callback(
+    Output(&quot;plotly-output&quot;, &quot;children&quot;),
+    Input(&quot;plotly-view&quot;, &quot;value&quot;),
+    Input(&quot;scope-filter&quot;, &quot;value&quot;),
+    Input(&quot;year-filter&quot;, &quot;value&quot;),
+    Input(&quot;top-n-slider&quot;, &quot;value&quot;),
+)
+def update_plotly_panel(view, scope, year_key, top_n):
+    if view == &quot;funnel&quot;:
+        figure = create_funnel_chart(scope, year_key, top_n)
+    elif view == &quot;scatter&quot;:
+        figure = create_scatter_chart(scope, year_key)
+    elif view == &quot;bar&quot;:
+        figure = create_plotly_rank_bar(scope, year_key, top_n)
+    elif view == &quot;sunburst&quot;:
+        figure = create_sunburst_chart(scope, year_key, top_n)
+    elif view == &quot;trend&quot;:
+        figure = create_plotly_trend_chart(scope)
+    elif view == &quot;waterfall&quot;:
+        figure = create_waterfall_chart(scope)
+    elif view == &quot;polar&quot;:
+        figure = create_share_polar_chart(scope)
+    else:
+        figure = create_treemap_chart(scope, year_key, top_n)
+    return html.Div(
+        className=&quot;viz-body&quot;,
+        children=[
+            html.Div(
+                className=&quot;graph-wrap&quot;,
+                children=[dcc.Graph(figure=figure, config={&quot;displayModeBar&quot;: False})],
+            ),
+            plotly_insights(view, scope, year_key, top_n),
+        ],
+    )
+
+
+@app.callback(
+    Output(&quot;seaborn-output&quot;, &quot;children&quot;),
+    Input(&quot;seaborn-view&quot;, &quot;value&quot;),
+    Input(&quot;scope-filter&quot;, &quot;value&quot;),
+    Input(&quot;year-filter&quot;, &quot;value&quot;),
+    Input(&quot;top-n-slider&quot;, &quot;value&quot;),
+)
+def update_seaborn_panel(view, scope, year_key, top_n):
+    if view == &quot;box&quot;:
+        image_src = create_boxplot(scope)
+    elif view == &quot;hist&quot;:
+        image_src = create_histplot(scope, year_key)
+    elif view == &quot;heatmap&quot;:
+        image_src = create_heatmap(scope, top_n)
+    elif view == &quot;strip&quot;:
+        image_src = create_stripplot(scope)
+    elif view == &quot;point&quot;:
+        image_src = create_pointplot(scope)
+    elif view == &quot;swarm&quot;:
+        image_src = create_swarmplot(scope, year_key)
+    elif view == &quot;ecdf&quot;:
+        image_src = create_ecdf_plot(scope)
+    else:
+        image_src = create_violinplot(scope)
+    return html.Div(
+        className=&quot;viz-body&quot;,
+        children=[
+            html.Div(
+                className=&quot;image-wrap&quot;,
+                children=[html.Img(src=image_src, className=&quot;viz-image&quot;, alt=&quot;Seaborn budget chart&quot;)],
+            ),
+            seaborn_insights(view, scope, year_key, top_n),
+        ],
+    )
+
+
+@app.callback(
+    Output(&quot;table-output&quot;, &quot;children&quot;),
+    Input(&quot;scope-filter&quot;, &quot;value&quot;),
+    Input(&quot;year-filter&quot;, &quot;value&quot;),
+    Input(&quot;top-n-slider&quot;, &quot;value&quot;),
+)
+def update_table(scope, year_key, top_n):
+    return build_table(scope, year_key, top_n)
+
+# Code Cell 2
+run_dashboard_in_notebook(app, mode=&quot;external&quot;)
+</pre>
+            </details>
+            
+    </div>
+</body>
+</html>
