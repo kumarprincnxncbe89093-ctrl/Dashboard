@@ -28,6 +28,26 @@ jupyter notebook
 
 Open `Indian_Union_Budget_Analysis.ipynb` for the analysis or `app.ipynb` for the dashboard notebook. To regenerate the report artifacts, review and run `generate_project_report.py`.
 
+## Dashboard walkthrough
+
+The welcome and sign-in screens lead to the budget dashboard. Use the scope controls to explore ministry and department allocations, then inspect the executive spotlight, KPI cards and chart panels. The Matplotlib, Plotly and Seaborn panels present trends, rankings, allocation mixes and distributions. The table provides a closer look at the underlying records.
+
+## Data and calculations
+
+`app.py` loads the CSV in `data/`, cleans column labels and builds summaries for actual expenditure, budget estimates and revised estimates. The analysis includes FY 2021–22 actuals, FY 2022–23 budget and revised estimates, and FY 2023–24 budget estimates. When interpreting changes, compare the estimate types as well as the fiscal years.
+
+The project includes notebooks for exploratory analysis and the dashboard. The report generator creates charts, an HTML report, a PDF report and a code appendix in `project_report_output/`. Review existing output before regenerating it because the script writes to those paths.
+
+## Review materials
+
+- [Dashboard screenshots](project_report_output/output_snapshots/)
+- [HTML project report](project_report_output/indian_union_budget_project_report.html)
+- [Generated charts](project_report_output/charts/)
+
+## Configuration
+
+The local dashboard reads `DASH_ADMIN_USER`, `DASH_ADMIN_PASSWORD` and `DASH_PORT` from the environment. The built-in login is for demonstration. Use your own credentials and a production-grade authentication design before public deployment.
+
 ## Project map
 
 - `app.py` — interactive Dash application
