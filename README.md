@@ -1,57 +1,42 @@
-# Indian Union Budget Analysis Project
+# Indian Union Budget Analysis Dashboard
 
-This project uses the dataset `data/indian_union_budget_fy_21_22_to_23_24.csv` and now includes both:
+An interactive Dash dashboard and notebook analysis of Indian Union Budget allocations across FY 2021–22 through FY 2023–24. The project explores actuals, budget estimates and revised estimates through charts and tables.
 
-- `Indian_Union_Budget_Analysis.ipynb` for Jupyter Notebook / Anaconda Navigator
-- `app.py` for the enhanced Dash web dashboard
-- `app.ipynb` for the same Dash dashboard in notebook format
+## Explore the project
 
-## Group Members
+- Compare spending across years and ministries.
+- Examine revenue and capital allocations and drill into budget scopes.
+- Use the notebook for exploratory analysis and the Dash app for interactive views.
+- Review the generated charts, report and interface snapshots in `project_report_output/`.
 
-- Prince Kumar - 250101370075
-- Abhinav Kumar - 250101370064
-- Shivam Kumar - 250101370072
-- Nitesh Kumar - 250101370089
-
-## Project structure
-
-- `Indian_Union_Budget_Analysis.ipynb`: Jupyter notebook version of the analysis
-- `app.py`: enhanced Dash dashboard with welcome page, login page, and interactive charts
-- `app.ipynb`: notebook version of the Dash dashboard for Jupyter/Anaconda use
-- `data/indian_union_budget_fy_21_22_to_23_24.csv`: dataset used by the notebook
-- `requirements.txt`: Python dependencies for running the notebook
-- `assets/styles.css`: dashboard styling
-
-## Open in Jupyter Notebook or Anaconda Navigator
+## Run the dashboard
 
 ```bash
-python3 -m pip install -r requirements.txt
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python app.py
+```
+
+Open the URL printed by the app. The default port starts at 8210 and the app can select another available port. Set `DASH_PORT` to choose a starting port. The dashboard has a development login. Set `DASH_ADMIN_USER` and `DASH_ADMIN_PASSWORD` before exposing it beyond your local machine.
+
+## Run the analysis
+
+```bash
 jupyter notebook
 ```
 
-Then open `Indian_Union_Budget_Analysis.ipynb` and run all cells.
+Open `Indian_Union_Budget_Analysis.ipynb` for the analysis or `app.ipynb` for the dashboard notebook. To regenerate the report artifacts, review and run `generate_project_report.py`.
 
-If you use Anaconda Navigator, open the project folder and launch the same notebook from there.
+## Project map
 
-To run the dashboard in notebook form, open `app.ipynb`, run the setup cells, and then run the last cell to start Dash in external Jupyter mode.
+- `app.py` — interactive Dash application
+- `data/indian_union_budget_fy_21_22_to_23_24.csv` — dashboard dataset
+- `Indian_Union_Budget_Analysis.ipynb` — exploratory analysis
+- `generate_project_report.py` — chart and report generation
+- `assets/` — styling and images
+- `project_report_output/` — generated reports and charts
 
-## Run the Dash dashboard
+## Contributors
 
-```bash
-python3 -m pip install -r requirements.txt
-python3 app.py
-```
-
-Then open [http://127.0.0.1:8205](http://127.0.0.1:8205).
-
-Default login:
-
-- Username: `admin`
-- Password: `budget2024`
-
-## Notes
-
-- The notebook cleans the column names and renames the repeated revised-estimate column by position so the analysis stays consistent.
-- The analysis covers FY 2021-22 actuals, FY 2022-23 budget estimates, FY 2022-23 revised estimates, and FY 2023-24 budget estimates.
-- The Dash dashboard uses the same cleaned dataset and presents Matplotlib, Plotly, and Seaborn views with scope-wise drilldown.
-# Dashboard
+The original project README credits Prince Kumar, Abhinav Kumar, Shivam Kumar and Nitesh Kumar.
